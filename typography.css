@@ -836,6 +836,8 @@ body > .features-tabs.is-pinned {
   transform:translateX(-50%);
   background:url("public/insight-originals/2-highres.png") center/contain no-repeat;
   clip-path:inset(13% 56% 79% 11%);
+  filter:contrast(1.7) brightness(.93);
+  mix-blend-mode:lighten;
   pointer-events:none;
 }
 
