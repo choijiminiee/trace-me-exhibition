@@ -40,7 +40,7 @@
    const width=spread===1?.5:Math.floor(amount*8)/16;
    rect.setAttribute('x',side?1-width:0);rect.setAttribute('width',width);
   }));
-  panel.style.clipPath=reduced.matches?'none':'url(#ending-block-mask)';
+  panel.style.clipPath=(reduced.matches || spread===1)?'none':'url(#ending-block-mask)';
   panel.style.opacity=reduced.matches?spread:1;
  }
  window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});
