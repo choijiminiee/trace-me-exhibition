@@ -835,9 +835,7 @@ body > .features-tabs.is-pinned {
   aspect-ratio:1334/1271;
   transform:translateX(-50%);
   background:url("public/insight-originals/2-highres.png") center/contain no-repeat;
-  clip-path:inset(13% 56% 79% 11%);
-  filter:contrast(1.7) brightness(.93);
-  mix-blend-mode:lighten;
+  mask-image:linear-gradient(to bottom, #000 20%, transparent 23%);
   pointer-events:none;
 }
 

@@ -74,12 +74,19 @@
   if(Math.abs(target-scrollY)>.5)frame=requestAnimationFrame(tick);
   else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else aligning=false;}
  }
+ const monthly=document.getElementById('monthly-overview');
+ function inMonthly(){
+  if(!visible(monthly))return false;
+  const rect=monthly.getBoundingClientRect();
+  return rect.top<=1 && rect.bottom>1;
+ }
+ let previousY=scrollY, returning=false;
  function scheduleAlign(){
   clearTimeout(settleTimer);
   // A short upward gesture must not snap back into the iframe it just left.
-  if(embeddedGesture || scrollY<gateStart())return;
+  if(returning || inMonthly() || embeddedGesture || scrollY<gateStart())return;
   settleTimer=setTimeout(()=>{
-   if(frame||scrollY<gateStart()||excluded(document.body))return;
+   if(returning||inMonthly()||frame||scrollY<gateStart()||excluded(document.body))return;
    const points=stops();
    const nearest=points.reduce((best,p)=>Math.abs(p-scrollY)<Math.abs(best-scrollY)?p:best,Infinity);
    if(!Number.isFinite(nearest)||Math.abs(nearest-scrollY)<2)return;
@@ -116,16 +123,17 @@
  function moveBy(delta,fromEmbed=false){
   clearTimeout(settleTimer);
   const now=performance.now();
+  if(delta<0 && (aligning || lockedUntil))cancel();
   if(now<lockedUntil || (aligning && lockedUntil)){
    lockedUntil=now+gestureGap;
    return;
   }
   const gate=gateStart();
-  if(scrollY>=gate && (delta>0 || scrollY>gate+4)){
+  if(delta>0 && scrollY>=gate && !inMonthly()){
    const points=stops();
    // Allow small layout shifts while cards and fonts settle.
    const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
-   const next=delta>0?points.find(p=>p>origin+4):points.reverse().find(p=>p<origin-4);
+   const next=points.find(p=>p>origin+4);
    if(next!==undefined)stepTo(next);
    return;
   }
@@ -140,7 +148,7 @@
   const softened=amount<=80?amount:80+Math.sqrt((amount-80)*40);
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   target=Math.max(0,Math.min(max,target+direction*softened));
-  if(delta>0 && target>=gate){stepTo(gate);return;}
+  if(delta>0 && scrollY<gate && target>=gate){stepTo(gate);return;}
   if(!frame)frame=requestAnimationFrame(tick);
  }
  window.addEventListener('wheel',event=>{
@@ -153,14 +161,14 @@
  let touch=null;
  window.addEventListener('touchstart',event=>{
   touch=null;
-  if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart())return;
+  if(event.touches.length!==1||excluded(event.target)||inMonthly()||scrollY<gateStart())return;
   const finger=event.touches[0];
   touch={x:finger.clientX,y:finger.clientY,moved:false};
  },{passive:true});
  window.addEventListener('touchmove',event=>{
   if(!touch||event.touches.length!==1||!event.cancelable)return;
   const finger=event.touches[0],dy=touch.y-finger.clientY;
-  if(!touch.moved && Math.abs(finger.clientX-touch.x)>Math.abs(dy)){touch=null;return;}
+  if(!touch.moved && (dy<0 || Math.abs(finger.clientX-touch.x)>Math.abs(dy))){touch=null;return;}
   event.preventDefault();
   if(!touch.moved && Math.abs(dy)>24){
    touch.moved=true;
@@ -193,6 +201,10 @@
  window.addEventListener('keydown',cancel);
  window.addEventListener('pointerdown',cancel);
  window.addEventListener('resize',cancel);
- window.addEventListener('scroll',()=>{if(!frame&&!aligning)scheduleAlign();},{passive:true});
+ window.addEventListener('scroll',()=>{
+  if(scrollY!==previousY)returning=scrollY<previousY;
+  previousY=scrollY;
+  if(!frame&&!aligning)scheduleAlign();
+ },{passive:true});
  window.addEventListener('pagehide',cancel);
 })();
