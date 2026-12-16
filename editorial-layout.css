@@ -896,3 +896,27 @@ body .navigation .wordmark .title-period {
 @media(prefers-reduced-motion:reduce) {
   #monthly-overview .month-recommendations .practice-guide { transition:none; opacity:1; transform:none; }
 }
+
+/* Enlarge the calendar evenly, keeping the grid and flower proportions. */
+@media(min-width:701px) {
+  #bloom-calendar .bloom-calendar-art { width:min(100%,820px); max-width:820px; }
+  #bloom-calendar .calendar-date { height:clamp(60px,6.95vw,89px); }
+  #bloom-calendar .calendar-date img.calendar-flower {
+    width:clamp(39px,4.55vw,58px) !important;
+    height:clamp(39px,4.55vw,58px) !important;
+    max-width:58px !important;
+    max-height:58px !important;
+  }
+}
+/* Scroll progress drives the three guides together, including the exit. */
+#monthly-overview .uses-scroll-reveal .practice-guide {
+  animation:none;
+  opacity:var(--guide-progress,1);
+  transform:translateY(calc((1 - var(--guide-progress,1)) * 14px));
+  clip-path:none;
+  transition:opacity 120ms linear,transform 120ms linear;
+  pointer-events:auto;
+}
+@media(prefers-reduced-motion:reduce) {
+  #monthly-overview .uses-scroll-reveal .practice-guide { opacity:1; transform:none; transition:none; }
+}

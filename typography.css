@@ -821,3 +821,16 @@ body #monthly-insight .insight-growth-summary {
 @media(max-width:700px) {
   #monthly-insight .original-insight-track { grid-template-columns:1fr; gap:24px; }
 }
+
+/* Restore the original About wordmark tracking. */
+#approach .approach-wordmark {
+  font-family:var(--font-body,sans-serif);
+  font-weight:700;
+  letter-spacing:-.045em;
+}
+/* Soften only the people, time and place illustrations in the last card. */
+#monthly-insight .insight-art-frame .insight-icons-soft {
+  filter:saturate(.78);
+  clip-path:inset(29% 10% 53% 10%);
+  pointer-events:none;
+}
