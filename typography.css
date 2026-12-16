@@ -830,7 +830,7 @@ body #monthly-insight .insight-growth-summary {
 }
 
 
-/* Normalize the visible borders of the three raster artworks. */
+/* Match the visible borders of all three artworks to one grid frame. */
 #monthly-insight .original-insight-track {
   align-items:start;
   gap:clamp(14px,2vw,32px);
@@ -839,21 +839,29 @@ body #monthly-insight .insight-growth-summary {
   width:100%;
   aspect-ratio:1152 / 1000;
   overflow:hidden;
+  margin:0;
 }
 #monthly-insight .original-insight-slide .insight-art-frame .original-card-art {
-  height:auto;
-  width:122.77%;
-  top:-9.8%;
+  position:absolute;
+  width:122.92%;
+  height:126.03%;
+  top:-9.81%;
   left:-9.81%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:fill;
   transform:none;
 }
 #monthly-insight .original-insight-slide:nth-child(1) .insight-art-frame .original-card-art {
-  width:125.68%;
-  top:-10.7%;
-  left:-10.72%;
+  width:125.56%;
+  height:127.43%;
+  top:-10.71%;
+  left:-10.71%;
 }
 #monthly-insight .original-insight-slide:nth-child(2) .insight-art-frame .original-card-art {
-  width:125.75%;
+  width:125.61%;
+  height:127.48%;
   top:-10.33%;
-  left:-10.74%;
+  left:-10.73%;
 }

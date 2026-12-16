@@ -941,3 +941,8 @@ body .navigation .wordmark .title-period {
   }
   #bloom-calendar .calendar-dates { row-gap:clamp(8px,1vw,12px); }
 }
+
+/* Give the month selector breathing room above the weekday and date grid. */
+#bloom-calendar .calendar-month-control {
+  margin-bottom:clamp(32px,4vw,56px);
+}
