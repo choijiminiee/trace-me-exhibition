@@ -21,16 +21,32 @@
    if(pin&&section.id==='about-transition'){points.push(pin.start+2);return;}
    const cards=section.id==='monthly-overview' && section.querySelector('.month-recommendations');
    if(visible(cards)){
+    const note=section.querySelector('.month-flow .month-chart-note');
+    const heading=cards.querySelector('.insight-eyebrow');
     const start=cards.getBoundingClientRect().top+scrollY;
-    for(const [first,last] of [[top,start],[start,start+cards.offsetHeight]]){
-     const distance=Math.max(0,last-first-innerHeight);
-     const count=distance<innerHeight*.15?0:Math.ceil(distance/(innerHeight*.8));
-     points.push(first);
-     for(let i=1;i<=count;i++)points.push(first+distance*i/count);
+    const graphEnd=visible(note)?note.getBoundingClientRect().bottom+scrollY:start;
+    const graph=Math.max(top,graphEnd-innerHeight*.90);
+    const headingTop=visible(heading)?heading.getBoundingClientRect().top+scrollY:start;
+    const proposal=Math.max(start,headingTop-innerHeight*.155);
+    if(graph-top>innerHeight*.8){
+     for(let y=top;y<graph-innerHeight*.15;y+=innerHeight*.75)points.push(y);
+    }
+    points.push(graph,proposal);
+    // Keep tall, stacked cards readable on narrow screens.
+    const end=start+cards.offsetHeight-innerHeight;
+    for(let y=proposal;y<end-innerHeight*.15;) {
+     y=Math.min(end,y+innerHeight*.75);
+     points.push(y);
     }
     return;
    }
    const height=section.offsetHeight;
+   if(section.id==='monthly-insight' && height<=innerHeight){
+    const title=section.querySelector('h2');
+    const offset=title.getBoundingClientRect().top+scrollY-top;
+    points.push(top-Math.min(innerHeight-height,Math.max(0,innerHeight*.16-offset)));
+    return;
+   }
    if(height<=innerHeight*1.15){points.push(top+(height-innerHeight)/2);return;}
    points.push(top);
    // Long chapters retain all their content instead of jumping to their end.
@@ -129,7 +145,7 @@
    return;
   }
   const gate=gateStart();
-  if(delta>0 && scrollY>=gate && !inMonthly()){
+  if(delta>0 && scrollY>=gate){
    const points=stops();
    // Allow small layout shifts while cards and fonts settle.
    const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
@@ -161,7 +177,7 @@
  let touch=null;
  window.addEventListener('touchstart',event=>{
   touch=null;
-  if(event.touches.length!==1||excluded(event.target)||inMonthly()||scrollY<gateStart())return;
+  if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart())return;
   const finger=event.touches[0];
   touch={x:finger.clientX,y:finger.clientY,moved:false};
  },{passive:true});
