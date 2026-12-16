@@ -834,3 +834,15 @@ body #monthly-insight .insight-growth-summary {
   clip-path:inset(29% 10% 53% 10%);
   pointer-events:none;
 }
+
+/* Tighten the TRACE ME wordmark while keeping its purple period. */
+#approach .approach-wordmark { letter-spacing:.08em; }
+#approach .approach-wordmark .title-period { letter-spacing:0; }
+
+/* Match the first two visible card borders to the third card. */
+@media(min-width:701px) {
+  #monthly-insight .original-insight-track { gap:clamp(24px,3vw,48px); }
+  #monthly-insight .original-insight-slide:nth-child(-n+2) .insight-art-frame .original-card-art {
+    transform:translateX(-50%) scale(1.06);
+  }
+}

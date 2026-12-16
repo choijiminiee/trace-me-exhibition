@@ -920,3 +920,24 @@ body .navigation .wordmark .title-period {
 @media(prefers-reduced-motion:reduce) {
   #monthly-overview .uses-scroll-reveal .practice-guide { opacity:1; transform:none; transition:none; }
 }
+
+/* Scale the calendar and its contents together on wider screens. */
+@media(min-width:701px) {
+  #bloom-calendar .bloom-calendar-art {
+    width:min(100%,1000px);
+    max-width:1000px;
+    container-type:inline-size;
+    padding:clamp(20px,2.5vw,32px) clamp(14px,3vw,39px) clamp(24px,2.8vw,44px);
+  }
+  #bloom-calendar .calendar-date {
+    height:clamp(60px,10.85cqw,109px);
+    grid-template-rows:22% minmax(0,1fr);
+  }
+  #bloom-calendar .calendar-date img.calendar-flower {
+    width:clamp(39px,7.07cqw,71px) !important;
+    height:clamp(39px,7.07cqw,71px) !important;
+    max-width:71px !important;
+    max-height:71px !important;
+  }
+  #bloom-calendar .calendar-dates { row-gap:clamp(8px,1vw,12px); }
+}
