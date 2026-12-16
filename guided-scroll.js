@@ -64,12 +64,17 @@
   const dt=lastFrame===null?16.67:Math.min(50,now-lastFrame);
   lastFrame=now;
   const difference=target-scrollY;
-  const stepping=aligning && lockedUntil;
-  const duration=stepping?105:aligning?160:95;
-  const next=reduce.matches||Math.abs(difference)<(stepping?6:.5)?target:scrollY+difference*(1-Math.exp(-dt/duration));
+  let next=target;
+  if(!reduce.matches && aligning && lockedUntil){
+   // A fixed duration keeps long and short page changes equally quick.
+   const t=Math.max(0,Math.min(1,(now-stepStart)/340));
+   next=stepFrom+(target-stepFrom)*t*(2-t);
+  }else if(!reduce.matches && Math.abs(difference)>=.5){
+   next=scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
+  }
   scrollTo({top:next,behavior:'instant'});
   if(Math.abs(target-scrollY)>.5)frame=requestAnimationFrame(tick);
-  else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else {aligning=false;if(lockedUntil)lockedUntil=Math.max(lockedUntil,performance.now()+80);}}
+  else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else aligning=false;}
  }
  function scheduleAlign(){
   clearTimeout(settleTimer);
@@ -101,10 +106,12 @@
   const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===question&&t.pin);
   return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
  }
- let lockedUntil=0;
+ let lockedUntil=0, stepStart=0, stepFrom=0;
  function stepTo(point){
   cancel();
-  lockedUntil=performance.now()+220;
+  stepFrom=scrollY;
+  stepStart=performance.now();
+  lockedUntil=stepStart+120;
   target=point;
   aligning=true;
   frame=requestAnimationFrame(tick);
@@ -112,8 +119,8 @@
  function moveBy(delta,fromEmbed=false){
   clearTimeout(settleTimer);
   const now=performance.now();
-  if(now<lockedUntil || (aligning && lockedUntil && Math.abs(target-scrollY)>12)){
-   lockedUntil=now+220;
+  if(now<lockedUntil || (aligning && lockedUntil)){
+   lockedUntil=now+120;
    return;
   }
   const gate=gateStart();
@@ -175,6 +182,7 @@
   const next=stops().find(point=>point>scrollY+4);
   if(next===undefined)return;
   window.dispatchEvent(new Event('trace:navigate'));
+  if(!event.detail?.instant && scrollY>=gateStart()-4){stepTo(next);return;}
   target=next;
   if(reduce.matches||event.detail?.instant){
    scrollTo({top:target,behavior:'instant'});
