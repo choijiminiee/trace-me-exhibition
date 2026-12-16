@@ -1,4 +1,4 @@
-/* Scroll freely before the question, then advance one reading stop per gesture. */
+/* Scroll freely before LIVE TRACE, then advance one reading stop per gesture. */
 (() => {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let settleTimer=0, aligning=false;
@@ -9,15 +9,6 @@
   if(!visible(runway))return null;
   const start=runway.getBoundingClientRect().top+scrollY;
   return {start,end:start+Math.max(0,runway.offsetHeight-innerHeight)};
- }
- function inProcessIntro(){
-  const section=document.getElementById('system');
-  const range=processRange();
-  return visible(section) && range && section.getBoundingClientRect().top<=1 && scrollY<=range.start+1;
- }
- function inProcess(){
-  const range=processRange();
-  return range&&scrollY>=range.start-2&&scrollY<range.end;
  }
  function stops(){
   const points=[0];
@@ -78,6 +69,7 @@
   }else if(!reduce.matches && Math.abs(difference)>=.5){
    next=scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
   }
+  if(!aligning && Math.abs(next-scrollY)<.5)next=target;
   scrollTo({top:next,behavior:'instant'});
   if(Math.abs(target-scrollY)>.5)frame=requestAnimationFrame(tick);
   else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else aligning=false;}
@@ -85,9 +77,9 @@
  function scheduleAlign(){
   clearTimeout(settleTimer);
   // A short upward gesture must not snap back into the iframe it just left.
-  if(embeddedGesture || inProcessIntro() || inProcess())return;
+  if(embeddedGesture || scrollY<gateStart())return;
   settleTimer=setTimeout(()=>{
-   if(frame||excluded(document.body))return;
+   if(frame||scrollY<gateStart()||excluded(document.body))return;
    const points=stops();
    const nearest=points.reduce((best,p)=>Math.abs(p-scrollY)<Math.abs(best-scrollY)?p:best,Infinity);
    if(!Number.isFinite(nearest)||Math.abs(nearest-scrollY)<2)return;
@@ -106,11 +98,9 @@
   }
   return false;
  }
- const question=document.getElementById('about-transition');
+ const liveTrace=document.getElementById('live-trace');
  function gateStart(){
-  if(!visible(question))return Infinity;
-  const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===question&&t.pin);
-  return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
+  return visible(liveTrace)?Math.round(liveTrace.getBoundingClientRect().top+scrollY):Infinity;
  }
  const gestureGap=80;
  let lockedUntil=0, stepStart=0, stepFrom=0;
@@ -131,10 +121,7 @@
    return;
   }
   const gate=gateStart();
-  const range=processRange();
-  const tracking=range && (delta>0 ? scrollY>=range.start-1 && scrollY<range.end-1
-                                  : scrollY>range.start+1 && scrollY<=range.end+1);
-  if(!tracking && scrollY>=gate-4){
+  if(scrollY>=gate && (delta>0 || scrollY>gate+4)){
    const points=stops();
    // Allow small layout shifts while cards and fonts settle.
    const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
@@ -153,17 +140,11 @@
   const softened=amount<=80?amount:80+Math.sqrt((amount-80)*40);
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   target=Math.max(0,Math.min(max,target+direction*softened));
-  if(tracking)target=Math.max(range.start,Math.min(range.end,target));
-  else if(target>=gate){stepTo(gate);return;}
+  if(delta>0 && target>=gate){stepTo(gate);return;}
   if(!frame)frame=requestAnimationFrame(tick);
  }
  window.addEventListener('wheel',event=>{
   if(event.defaultPrevented||event.ctrlKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY)||excluded(event.target))return;
-  // Let the browser carry the introduction straight into the horizontal track.
-  if(inProcessIntro() && (event.deltaY>0 || document.getElementById("system").getBoundingClientRect().top < -1) && (!aligning || !lockedUntil)){
-   cancel();
-   return;
-  }
   event.preventDefault();
   const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1;
   moveBy(event.deltaY*unit);
@@ -172,7 +153,7 @@
  let touch=null;
  window.addEventListener('touchstart',event=>{
   touch=null;
-  if(event.touches.length!==1||excluded(event.target)||inProcessIntro()||inProcess()||scrollY<gateStart()-4)return;
+  if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart())return;
   const finger=event.touches[0];
   touch={x:finger.clientX,y:finger.clientY,moved:false};
  },{passive:true});
@@ -198,7 +179,7 @@
   const next=stops().find(point=>point>scrollY+4);
   if(next===undefined)return;
   window.dispatchEvent(new Event('trace:navigate'));
-  if(!event.detail?.instant && !inProcess() && scrollY>=gateStart()-4){stepTo(next);return;}
+  if(!event.detail?.instant && scrollY>=gateStart()){stepTo(next);return;}
   target=next;
   if(reduce.matches||event.detail?.instant){
    scrollTo({top:target,behavior:'instant'});
