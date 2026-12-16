@@ -895,3 +895,27 @@ body > .features-tabs.is-pinned {
   }
   #me .insight-lead .insight-intro-copy { align-self:start; }
 }
+
+@media (min-width:701px) {
+  #bloom-calendar .bloom-calendar-copy { display:contents; }
+  #bloom-calendar #bloom-calendar-title { grid-column:1; }
+  #bloom-calendar .bloom-calendar-english,
+  #bloom-calendar .bloom-calendar-caption > p[lang] {
+    grid-row:2;
+    align-self:baseline;
+    margin-top:clamp(6px,2dvh,20px);
+  }
+  #bloom-calendar .bloom-calendar-view { row-gap:clamp(22px,2.2dvh + 12px,40px); }
+}
+@media (min-width:751px) {
+  /* Match bar centres to the SVG plot from y=53 to y=228 in its 284-unit viewBox. */
+  #monthly-overview .month-distribution-list {
+    grid-template-rows:repeat(5,minmax(0,1fr));
+    gap:0;
+    padding-block:0;
+    height:77.02465%;
+    align-self:center;
+    position:relative;
+    top:-0.52817%;
+  }
+}
