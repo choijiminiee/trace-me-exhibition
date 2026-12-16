@@ -815,7 +815,7 @@ body.booth-invitation-in-view .navigation {
   max-height:54px !important;
 }
 #bloom-calendar .calendar-dates { row-gap:8px; }
-body { --navigation-inset:clamp(28px,7.5vw,160px); }
+body { --navigation-inset:var(--page-inset); }
 body .navigation { left:var(--navigation-inset); right:var(--navigation-inset); }
 .features-tabs.is-pinned {
   padding-inline:var(--navigation-inset);
@@ -832,7 +832,6 @@ body .navigation .wordmark .title-period {
   margin-left:.04em;
 }
 @media(max-width:650px) {
-  body { --navigation-inset:24px; }
   #bloom-calendar .bloom-calendar-art { padding:16px 10px; }
   #bloom-calendar .calendar-date { height:54px; }
   #bloom-calendar .calendar-date img.calendar-flower {
