@@ -4,12 +4,6 @@
   card.classList.remove('is-current');
   card.removeAttribute('aria-pressed');
   const image=card.querySelector('img');
-  if(card.matches(':nth-child(3)')){
-   const soft=image.cloneNode();
-   soft.classList.add('insight-icons-soft');
-   soft.alt='';soft.setAttribute('aria-hidden','true');
-   image.after(soft);
-  }
   const lens=document.createElement('span');
   lens.className='insight-magnifier';
   lens.setAttribute('aria-hidden','true');
