@@ -830,10 +830,30 @@ body #monthly-insight .insight-growth-summary {
 }
 
 
-/* Match the first two visible card borders to the third card. */
-@media(min-width:701px) {
-  #monthly-insight .original-insight-track { gap:clamp(24px,3vw,48px); }
-  #monthly-insight .original-insight-slide:nth-child(-n+2) .insight-art-frame .original-card-art {
-    transform:translateX(-50%) scale(1.06);
-  }
+/* Normalize the visible borders of the three raster artworks. */
+#monthly-insight .original-insight-track {
+  align-items:start;
+  gap:clamp(14px,2vw,32px);
+}
+#monthly-insight .insight-art-frame {
+  width:100%;
+  aspect-ratio:1152 / 1000;
+  overflow:hidden;
+}
+#monthly-insight .original-insight-slide .insight-art-frame .original-card-art {
+  height:auto;
+  width:122.77%;
+  top:-9.8%;
+  left:-9.81%;
+  transform:none;
+}
+#monthly-insight .original-insight-slide:nth-child(1) .insight-art-frame .original-card-art {
+  width:125.68%;
+  top:-10.7%;
+  left:-10.72%;
+}
+#monthly-insight .original-insight-slide:nth-child(2) .insight-art-frame .original-card-art {
+  width:125.75%;
+  top:-10.33%;
+  left:-10.74%;
 }
