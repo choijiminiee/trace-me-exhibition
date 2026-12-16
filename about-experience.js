@@ -320,8 +320,7 @@
     photo.className = 'about-photo';
     photo.setAttribute('aria-pressed','false');
     const image = document.createElement('img');
-    // Git stores these filenames in NFC. macOS may supply decomposed Hangul.
-    image.src = (item.src || 'public/무제 폴더/' + item.file).normalize('NFC').split('/').map(encodeURIComponent).join('/');
+    image.src = item.src || 'public/'+['무제 폴더', item.file].map(encodeURIComponent).join('/');
     image.alt = item.alt;
     image.loading = 'lazy';
     image.decoding = 'async';
