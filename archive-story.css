@@ -65,7 +65,7 @@
 /* PROCESS: one continuous horizontal space, driven by vertical scrolling. */
 .process-camera-heading, .process-runway { --process-copy:#c8c8c8; }
 .process-camera-heading { min-height:80svh; display:flex; flex-direction:column; justify-content:center; }
-.process-camera-heading > p:first-child { color:var(--accent); font-size:12px; letter-spacing:.16em; }
+.process-camera-heading > p:first-child { color:#fff; font-size:12px; letter-spacing:.16em; }
 .process-camera-heading h2 { font-size:clamp(32px,5vw,72px); font-weight:500; line-height:1.12; letter-spacing:-.04em; margin:30px 0; }
 .process-camera-heading > p:last-child { color:var(--process-copy); font-size:16px; line-height:1.9; }
 .process-runway { position:relative; }
