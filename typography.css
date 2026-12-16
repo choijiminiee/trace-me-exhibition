@@ -803,3 +803,38 @@ body .navigation {
 #monthly-insight .insight-art-frame {
   width:100%;
 }
+
+/* Keep both menu rows on the same gutter and above scrolling content. */
+.features-tabs button { padding-inline:0; }
+body > .features-tabs.is-pinned {
+  z-index:1102;
+  padding-inline:var(--page-inset);
+  padding-block:4px;
+  background:#000;
+}
+#monthly-overview .month-recommendations {
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  min-height:100dvh;
+  padding-block:calc(var(--feature-menu-top) + 44px) 48px;
+  display:grid;
+  align-items:center;
+}
+#monthly-overview .month-recommendations > .recommendation-stage {
+  max-width:none;
+  min-width:0;
+}
+
+/* Use the original white heading above the gradient keyword tags. */
+#monthly-insight .original-insight-slide:nth-child(2) .insight-art-frame::after {
+  content:"";
+  position:absolute;
+  inset:-10.42% auto auto 50%;
+  height:127.35%;
+  aspect-ratio:1334/1271;
+  transform:translateX(-50%);
+  background:url("public/insight-originals/2-highres.png") center/contain no-repeat;
+  clip-path:inset(13% 56% 79% 11%);
+  pointer-events:none;
+}

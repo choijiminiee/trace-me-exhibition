@@ -23,6 +23,17 @@
    const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===section&&t.pin);
    const top=pin?pin.start:section.getBoundingClientRect().top+scrollY;
    if(pin&&section.id==='about-transition'){points.push(pin.start+2);return;}
+   const cards=section.id==='monthly-overview' && section.querySelector('.month-recommendations');
+   if(visible(cards)){
+    const start=cards.getBoundingClientRect().top+scrollY;
+    for(const [first,last] of [[top,start],[start,start+cards.offsetHeight]]){
+     const distance=Math.max(0,last-first-innerHeight);
+     const count=Math.ceil(distance/(innerHeight*.8));
+     points.push(first);
+     for(let i=1;i<=count;i++)points.push(first+distance*i/count);
+    }
+    return;
+   }
    const height=section.offsetHeight;
    if(height<=innerHeight*1.15){points.push(top+(height-innerHeight)/2);return;}
    points.push(top);
@@ -64,9 +75,6 @@
   if(embeddedGesture)return;
   settleTimer=setTimeout(()=>{
    if(frame||excluded(document.body))return;
-   // Keep native reading flow through the recommendation cards.
-   const cards=document.querySelector('.month-recommendations');
-   if(cards){const b=cards.getBoundingClientRect();if(b.top<innerHeight && b.bottom>0)return;}
    const points=stops();
    const nearest=points.reduce((best,p)=>Math.abs(p-scrollY)<Math.abs(best-scrollY)?p:best,Infinity);
    if(!Number.isFinite(nearest)||Math.abs(nearest-scrollY)<2)return;
