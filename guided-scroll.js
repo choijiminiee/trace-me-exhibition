@@ -1,4 +1,4 @@
-/* Continuous website scrolling: soften large wheel input without chapter gates. */
+/* Scroll freely before the question, then advance one reading stop per gesture. */
 (() => {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let settleTimer=0, aligning=false;
@@ -28,7 +28,7 @@
     const start=cards.getBoundingClientRect().top+scrollY;
     for(const [first,last] of [[top,start],[start,start+cards.offsetHeight]]){
      const distance=Math.max(0,last-first-innerHeight);
-     const count=Math.ceil(distance/(innerHeight*.8));
+     const count=distance<innerHeight*.15?0:Math.ceil(distance/(innerHeight*.8));
      points.push(first);
      for(let i=1;i<=count;i++)points.push(first+distance*i/count);
     }
@@ -58,16 +58,18 @@
  }
 
  let frame=0, direction=0, target=scrollY, lastFrame=null, embeddedGesture=false;
- function cancel(){clearTimeout(settleTimer);aligning=false;cancelAnimationFrame(frame);frame=0;target=scrollY;lastFrame=null;embeddedGesture=false;}
+ function cancel(){lockedUntil=0;clearTimeout(settleTimer);aligning=false;cancelAnimationFrame(frame);frame=0;target=scrollY;lastFrame=null;embeddedGesture=false;}
  function tick(now){
   if(excluded(document.body)){cancel();return;}
   const dt=lastFrame===null?16.67:Math.min(50,now-lastFrame);
   lastFrame=now;
   const difference=target-scrollY;
-  const next=reduce.matches||Math.abs(difference)<.5?target:scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
+  const stepping=aligning && lockedUntil;
+  const duration=stepping?105:aligning?160:95;
+  const next=reduce.matches||Math.abs(difference)<(stepping?6:.5)?target:scrollY+difference*(1-Math.exp(-dt/duration));
   scrollTo({top:next,behavior:'instant'});
   if(Math.abs(target-scrollY)>.5)frame=requestAnimationFrame(tick);
-  else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else aligning=false;}
+  else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else {aligning=false;if(lockedUntil)lockedUntil=Math.max(lockedUntil,performance.now()+80);}}
  }
  function scheduleAlign(){
   clearTimeout(settleTimer);
@@ -93,8 +95,36 @@
   }
   return false;
  }
+ const question=document.getElementById('about-transition');
+ function gateStart(){
+  if(!visible(question))return Infinity;
+  const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===question&&t.pin);
+  return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
+ }
+ let lockedUntil=0;
+ function stepTo(point){
+  cancel();
+  lockedUntil=performance.now()+220;
+  target=point;
+  aligning=true;
+  frame=requestAnimationFrame(tick);
+ }
  function moveBy(delta,fromEmbed=false){
   clearTimeout(settleTimer);
+  const now=performance.now();
+  if(now<lockedUntil || (aligning && lockedUntil && Math.abs(target-scrollY)>12)){
+   lockedUntil=now+220;
+   return;
+  }
+  const gate=gateStart();
+  if(scrollY>=gate-4){
+   const points=stops();
+   // Allow small layout shifts while cards and fonts settle.
+   const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
+   const next=delta>0?points.find(p=>p>origin+4):points.reverse().find(p=>p<origin-4);
+   if(next!==undefined)stepTo(next);
+   return;
+  }
   if(aligning)cancel();
   const nextDirection=Math.sign(delta);
   if(nextDirection!==direction)cancel();
@@ -106,6 +136,7 @@
   const softened=amount<=80?amount:80+Math.sqrt((amount-80)*40);
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   target=Math.max(0,Math.min(max,target+direction*softened));
+  if(target>=gate){stepTo(gate);return;}
   if(!frame)frame=requestAnimationFrame(tick);
  }
  window.addEventListener('wheel',event=>{
@@ -113,6 +144,24 @@
   event.preventDefault();
   const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1;
   moveBy(event.deltaY*unit);
+ },{passive:false});
+ // Keep horizontal card swipes and native scrolling in dialogs intact.
+ let touch=null;
+ window.addEventListener('touchstart',event=>{
+  touch=null;
+  if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart()-4)return;
+  const finger=event.touches[0];
+  touch={x:finger.clientX,y:finger.clientY,moved:false};
+ },{passive:true});
+ window.addEventListener('touchmove',event=>{
+  if(!touch||event.touches.length!==1||!event.cancelable)return;
+  const finger=event.touches[0],dy=touch.y-finger.clientY;
+  if(!touch.moved && Math.abs(finger.clientX-touch.x)>Math.abs(dy)){touch=null;return;}
+  event.preventDefault();
+  if(!touch.moved && Math.abs(dy)>24){
+   touch.moved=true;
+   moveBy(dy);
+  }
  },{passive:false});
  // The booth relays only gestures that cannot scroll its own page.
  window.addEventListener('trace:embedded-scroll',event=>{
