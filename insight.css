@@ -270,3 +270,5 @@
  #monthly-insight .insight-dashboard,:is(#monthly-insight, .month-recommendations) .insight-practices { grid-template-columns:1fr; }
  #monthly-insight .insight-result { flex-direction:row; min-height:0; align-items:center; }
 }
+
+#me.me-section { min-height:calc(100vh + 2px); min-height:calc(100dvh + 2px); }

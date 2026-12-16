@@ -66,9 +66,9 @@
   const difference=target-scrollY;
   let next=target;
   if(!reduce.matches && aligning && lockedUntil){
-   const stepDuration=processStep?340:600;
+   const stepDuration=600;
    const t=Math.max(0,Math.min(1,(now-stepStart)/stepDuration));
-   const eased=processStep?t*(2-t):(1-Math.cos(Math.PI*t))/2;
+   const eased=(1-Math.cos(Math.PI*t))/2;
    next=stepFrom+(target-stepFrom)*eased;
   }else if(!reduce.matches && Math.abs(difference)>=.5){
    next=scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
@@ -108,13 +108,10 @@
   return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
  }
  const gestureGap=80;
- let processStep=false;
  let lockedUntil=0, stepStart=0, stepFrom=0;
  function stepTo(point){
   cancel();
   stepFrom=scrollY;
-  const range=processRange();
-  processStep=range && Math.min(stepFrom,point)>=range.start-1 && Math.max(stepFrom,point)<=range.end+1;
   stepStart=performance.now();
   lockedUntil=stepStart+gestureGap;
   target=point;
@@ -129,7 +126,10 @@
    return;
   }
   const gate=gateStart();
-  if(scrollY>=gate-4){
+  const range=processRange();
+  const tracking=range && (delta>0 ? scrollY>=range.start-1 && scrollY<range.end-1
+                                  : scrollY>range.start+1 && scrollY<=range.end+1);
+  if(!tracking && scrollY>=gate-4){
    const points=stops();
    // Allow small layout shifts while cards and fonts settle.
    const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
@@ -148,7 +148,8 @@
   const softened=amount<=80?amount:80+Math.sqrt((amount-80)*40);
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   target=Math.max(0,Math.min(max,target+direction*softened));
-  if(target>=gate){stepTo(gate);return;}
+  if(tracking)target=Math.max(range.start,Math.min(range.end,target));
+  else if(target>=gate){stepTo(gate);return;}
   if(!frame)frame=requestAnimationFrame(tick);
  }
  window.addEventListener('wheel',event=>{
@@ -161,7 +162,7 @@
  let touch=null;
  window.addEventListener('touchstart',event=>{
   touch=null;
-  if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart()-4)return;
+  if(event.touches.length!==1||excluded(event.target)||inProcess()||scrollY<gateStart()-4)return;
   const finger=event.touches[0];
   touch={x:finger.clientX,y:finger.clientY,moved:false};
  },{passive:true});
@@ -187,7 +188,7 @@
   const next=stops().find(point=>point>scrollY+4);
   if(next===undefined)return;
   window.dispatchEvent(new Event('trace:navigate'));
-  if(!event.detail?.instant && scrollY>=gateStart()-4){stepTo(next);return;}
+  if(!event.detail?.instant && !inProcess() && scrollY>=gateStart()-4){stepTo(next);return;}
   target=next;
   if(reduce.matches||event.detail?.instant){
    scrollTo({top:target,behavior:'instant'});
