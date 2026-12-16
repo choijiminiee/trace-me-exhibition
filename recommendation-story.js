@@ -5,65 +5,49 @@
  stage.append(...section.childNodes);section.append(stage);
  const row=stage.querySelector('.insight-practices');
  const cards=[...row.querySelectorAll('details')];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const guides=cards.map(card=>card.querySelector('.practice-guide'));
+ let pending=false, pinned=false;
  function matchCardSizes(){
   const samples=cards.map(card=>{
    const copy=card.cloneNode(true);copy.open=true;
    Object.assign(copy.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',transform:'none',height:'auto',width:`${card.getBoundingClientRect().width}px`});
-   copy.querySelectorAll('summary, :scope > p').forEach(e=>e.style.minHeight='0');
+   copy.querySelector('summary').style.minHeight='0';
    row.append(copy);return copy;
   });
-  const summaryHeight=Math.max(...samples.map(c=>c.querySelector('summary').getBoundingClientRect().height));
+  const height=Math.max(...samples.map(c=>c.querySelector('summary').getBoundingClientRect().height));
   samples.forEach(c=>c.remove());
-  cards.forEach(c=>{
-   c.querySelector('summary').style.minHeight=`${summaryHeight}px`;
-  });
+  cards.forEach(c=>c.querySelector('summary').style.minHeight=`${height}px`);
  }
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let pending=false;
- const reveals=new WeakMap();
- function revealGuide(card,visible,animate){
-  const guide=card.querySelector('.practice-guide');
-  if(!guide)return;
-  const wasVisible=guide.classList.contains('is-revealed');
-  guide.classList.toggle('is-revealed',visible);
-  if(wasVisible===visible)return;
-  reveals.get(guide)?.cancel();
-  if(visible&&animate){
-   const reveal=guide.animate([
-    {opacity:0,clipPath:'inset(0 0 12% 0)',transform:'translateY(10px)'},
-    {opacity:1,clipPath:'inset(0 0 0 0)',transform:'translateY(0)'}
-   ],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
-   reveals.set(guide,reveal);
-  }
- }
- function update(){
-  pending=false;
-  section.classList.toggle('recommendation-story',innerWidth>=700&&!reduced.matches);
+ function layout(){
   cards.forEach(card=>{
    card.open=true;
    card.style.removeProperty('transform');
-   card.style.opacity='1';
-   card.style.zIndex='1';
-   card.inert=false;
-   card.style.pointerEvents='auto';
-   const guide=card.querySelector('.practice-guide');
-   const bounds=guide.getBoundingClientRect();
-   const visible=reduced.matches || (bounds.top < innerHeight*.9 && bounds.bottom > 0);
-   revealGuide(card,visible,!reduced.matches);
+   card.style.opacity='1';card.style.zIndex='1';card.inert=false;card.style.pointerEvents='auto';
+  });
+  section.classList.add('recommendation-story');
+  // Keep the page in normal flow if the reading frame cannot fit on screen.
+  section.classList.toggle('has-scroll-runway',false);
+  pinned=!reduced.matches && innerWidth>=700 && stage.scrollHeight+90<=innerHeight;
+  section.classList.toggle('has-scroll-runway',pinned);
+  matchCardSizes();
+  update();
+ }
+ function update(){
+  pending=false;
+  const top=section.getBoundingClientRect().top;
+  const passed=-top;
+  guides.forEach(guide=>{
+   const r=guide.getBoundingClientRect();
+   const visible=reduced.matches || (pinned ? passed>=innerHeight*.16 : r.top<innerHeight*.82 && r.bottom>0);
+   guide.classList.toggle('is-revealed',visible);
   });
  }
- cards.forEach(card=>{
-  card.querySelector('summary').addEventListener('click',event=>{
-   event.preventDefault();
-  });
- });
+ cards.forEach(card=>card.querySelector('summary').addEventListener('click',e=>e.preventDefault()));
  window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});
- window.addEventListener('resize',()=>{matchCardSizes();update();});reduced.addEventListener('change',update);
- window.addEventListener('trace:idle-reset',()=>{
-  cards.forEach(card=>revealGuide(card,false,false));
-  update();
- });
- matchCardSizes();
- document.fonts.ready.then(()=>{matchCardSizes();update();});
- update();
+ window.addEventListener('resize',layout);
+ reduced.addEventListener('change',layout);
+ window.addEventListener('trace:idle-reset',update);
+ layout();
+ document.fonts.ready.then(layout);
 })();

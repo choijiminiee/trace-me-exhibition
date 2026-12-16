@@ -878,3 +878,27 @@ body .navigation .wordmark .title-period {
   color:transparent;
   background:#b38aff;
 }
+
+/* Hold the recommendation page in view while the card text is revealed by scrolling. */
+@media(min-width:700px) and (prefers-reduced-motion:no-preference) {
+  #monthly-overview .month-recommendations.recommendation-story.has-scroll-runway {
+    height:155svh;
+    min-height:0;
+    padding:0;
+    display:block;
+  }
+  #monthly-overview .has-scroll-runway .recommendation-stage {
+    position:sticky;
+    top:64px;
+    height:calc(100svh - 64px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+}
+#monthly-overview .month-recommendations .practice-guide {
+  transition:opacity 650ms ease, transform 650ms cubic-bezier(.22,1,.36,1);
+}
+@media(prefers-reduced-motion:reduce) {
+  #monthly-overview .month-recommendations .practice-guide { transition:none; opacity:1; transform:none; }
+}

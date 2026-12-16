@@ -34,7 +34,9 @@
       for(let i=1;i<=count;i++)points.push(start+distance*i/count);
      };
      addFrame(top,cardTop-top);
-     addFrame(cardTop,cards.offsetHeight);
+     if(cards.classList.contains('has-scroll-runway')){
+      points.push(cardTop,cardTop+innerHeight*.28,cardTop+cards.offsetHeight-innerHeight);
+     } else addFrame(cardTop,cards.offsetHeight);
      return;
     }
    }
