@@ -21,17 +21,12 @@
    if(pin&&section.id==='about-transition'){points.push(pin.start+2);return;}
    const cards=section.id==='monthly-overview' && section.querySelector('.month-recommendations');
    if(visible(cards)){
-    const note=section.querySelector('.month-flow .month-chart-note');
     const heading=cards.querySelector('.insight-eyebrow');
     const start=cards.getBoundingClientRect().top+scrollY;
-    const graphEnd=visible(note)?note.getBoundingClientRect().bottom+scrollY:start;
-    const graph=Math.max(top,graphEnd-innerHeight*.90);
+    const {graph}=monthlyRange();
     const headingTop=visible(heading)?heading.getBoundingClientRect().top+scrollY:start;
     const proposal=Math.max(start,headingTop-innerHeight*.155);
-    if(graph-top>innerHeight*.8){
-     for(let y=top;y<graph-innerHeight*.15;y+=innerHeight*.75)points.push(y);
-    }
-    points.push(graph,proposal);
+    points.push(top,graph,proposal);
     // Keep tall, stacked cards readable on narrow screens.
     const end=start+cards.offsetHeight-innerHeight;
     for(let y=proposal;y<end-innerHeight*.15;) {
@@ -91,6 +86,17 @@
   else {scrollTo({top:target,behavior:'instant'});frame=0;lastFrame=null;if(!aligning)scheduleAlign();else aligning=false;}
  }
  const monthly=document.getElementById('monthly-overview');
+ function monthlyRange(){
+  if(!visible(monthly))return null;
+  const top=Math.round(monthly.getBoundingClientRect().top+scrollY);
+  const note=monthly.querySelector('.month-flow .month-chart-note');
+  const graph=visible(note)?Math.round(note.getBoundingClientRect().bottom+scrollY-innerHeight*.90):top;
+  return {top,graph:Math.max(top,graph)};
+ }
+ function freeMonthlyEnd(){
+  const range=monthlyRange();
+  return range && scrollY>=range.top && scrollY<range.graph ? range.graph : null;
+ }
  function inMonthly(){
   if(!visible(monthly))return false;
   const rect=monthly.getBoundingClientRect();
@@ -140,12 +146,14 @@
   clearTimeout(settleTimer);
   const now=performance.now();
   if(delta<0 && (aligning || lockedUntil))cancel();
-  if(now<lockedUntil || (aligning && lockedUntil)){
+  if(!frame && lockedUntil && freeMonthlyEnd()!==null)lockedUntil=0;
+  if(now<lockedUntil || (frame && lockedUntil)){
    lockedUntil=now+gestureGap;
    return;
   }
   const gate=gateStart();
-  if(delta>0 && scrollY>=gate){
+  const limit=delta>0?freeMonthlyEnd():null;
+  if(delta>0 && scrollY>=gate && limit===null){
    const points=stops();
    // Allow small layout shifts while cards and fonts settle.
    const origin=points.find(p=>Math.abs(p-scrollY)<innerHeight*.05) ?? scrollY;
@@ -164,6 +172,10 @@
   const softened=amount<=80?amount:80+Math.sqrt((amount-80)*40);
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   target=Math.max(0,Math.min(max,target+direction*softened));
+  if(limit!==null && target>=limit){
+   target=limit;
+   lockedUntil=now+gestureGap;
+  }
   if(delta>0 && scrollY<gate && target>=gate){stepTo(gate);return;}
   if(!frame)frame=requestAnimationFrame(tick);
  }
@@ -179,13 +191,18 @@
   touch=null;
   if(event.touches.length!==1||excluded(event.target)||scrollY<gateStart())return;
   const finger=event.touches[0];
-  touch={x:finger.clientX,y:finger.clientY,moved:false};
+  touch={x:finger.clientX,y:finger.clientY,moved:false,limit:freeMonthlyEnd()};
  },{passive:true});
  window.addEventListener('touchmove',event=>{
   if(!touch||event.touches.length!==1||!event.cancelable)return;
   const finger=event.touches[0],dy=touch.y-finger.clientY;
   if(!touch.moved && (dy<0 || Math.abs(finger.clientX-touch.x)>Math.abs(dy))){touch=null;return;}
   event.preventDefault();
+  if(touch.limit!==null){
+   touch.y=finger.clientY;
+   if(scrollY<touch.limit && dy>0)moveBy(dy);
+   return;
+  }
   if(!touch.moved && Math.abs(dy)>24){
    touch.moved=true;
    moveBy(dy);
