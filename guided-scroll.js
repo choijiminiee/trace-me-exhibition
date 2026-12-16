@@ -67,8 +67,9 @@
   let next=target;
   if(!reduce.matches && aligning && lockedUntil){
    // A fixed duration keeps long and short page changes equally quick.
-   const t=Math.max(0,Math.min(1,(now-stepStart)/340));
-   next=stepFrom+(target-stepFrom)*t*(2-t);
+   const t=Math.max(0,Math.min(1,(now-stepStart)/stepDuration));
+   const eased=(1-Math.cos(Math.PI*t))/2;
+   next=stepFrom+(target-stepFrom)*eased;
   }else if(!reduce.matches && Math.abs(difference)>=.5){
    next=scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
   }
@@ -106,12 +107,13 @@
   const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===question&&t.pin);
   return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
  }
+ const stepDuration=600, gestureGap=80;
  let lockedUntil=0, stepStart=0, stepFrom=0;
  function stepTo(point){
   cancel();
   stepFrom=scrollY;
   stepStart=performance.now();
-  lockedUntil=stepStart+120;
+  lockedUntil=stepStart+gestureGap;
   target=point;
   aligning=true;
   frame=requestAnimationFrame(tick);
@@ -120,7 +122,7 @@
   clearTimeout(settleTimer);
   const now=performance.now();
   if(now<lockedUntil || (aligning && lockedUntil)){
-   lockedUntil=now+120;
+   lockedUntil=now+gestureGap;
    return;
   }
   const gate=gateStart();
