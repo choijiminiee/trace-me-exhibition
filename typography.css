@@ -784,3 +784,40 @@ body.live-navigation-active .navigation::before {
 body #monthly-insight .insight-growth-summary {
  font-size:var(--type-body); line-height:1.8; letter-spacing:var(--korean-tracking);
 }
+
+
+/* Align the visible insight card borders with the heading's text gutter. */
+#monthly-insight > .original-insight-gallery {
+  position:relative;
+  left:auto;
+  transform:none;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+#monthly-insight .original-insight-toolbar {
+  width:100%;
+  margin-inline:0;
+}
+#monthly-insight .original-insight-track {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2vw,32px);
+  padding:0;
+  overflow:visible;
+}
+#monthly-insight .original-insight-slide {
+  width:100%;
+  min-width:0;
+}
+#monthly-insight .insight-art-frame {
+  width:100%;
+  margin:0;
+}
+#monthly-insight .original-insight-slide .insight-art-frame .original-card-art {
+  max-width:none;
+  max-height:none;
+}
+@media(max-width:700px) {
+  #monthly-insight .original-insight-track { grid-template-columns:1fr; gap:24px; }
+}

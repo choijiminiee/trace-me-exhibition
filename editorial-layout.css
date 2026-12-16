@@ -863,12 +863,6 @@ body .navigation .wordmark .title-period {
   #monthly-overview .month-recommendations { justify-content:flex-start; }
 }
 
-/* Match the About wordmark to the navigation lettering. */
-#approach .approach-wordmark {
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  font-weight:600;
-  letter-spacing:.24em;
-}
 body .navigation .wordmark .title-period {
   font-size:inherit;
   width:.24em;
