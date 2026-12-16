@@ -876,3 +876,20 @@ body > .features-tabs.is-pinned {
   #bloom-calendar .bloom-calendar-caption > p[lang] { margin-top:6px; }
   #bloom-calendar .calendar-month-control .calendar-month-picker { font-size:22px; padding:2px; }
 }
+
+@media (min-width:701px) {
+  #features .feature-copy .daily-korean-description,
+  #bloom-calendar .bloom-calendar-caption > p[lang] {
+    justify-self:end;
+  }
+}
+@media (min-width:751px) {
+  #monthly-overview .month-analysis > section {
+    display:grid;
+    grid-row:span 3;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    align-items:start;
+  }
+  #me .insight-lead .insight-intro-copy { align-self:start; }
+}
