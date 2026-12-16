@@ -840,3 +840,25 @@ body .navigation .wordmark .title-period {
   }
 }
 .features-tabs.is-pinned button:first-child { padding-left:0; }
+
+
+/* Give recommendations their own reading frame. */
+#monthly-overview { padding-block:0; }
+#monthly-overview .monthly-inner {
+  box-sizing:border-box;
+  padding-block:clamp(100px,14vh,150px) 48px;
+  min-height:100svh;
+}
+#monthly-overview .month-recommendations {
+  box-sizing:border-box;
+  min-height:100svh;
+  margin:0;
+  padding-block:clamp(100px,14vh,150px) 40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#monthly-overview .recommendation-stage { width:100%; }
+@media(max-width:699px), (max-height:600px) {
+  #monthly-overview .month-recommendations { justify-content:flex-start; }
+}
