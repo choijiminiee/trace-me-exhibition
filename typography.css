@@ -822,12 +822,6 @@ body #monthly-insight .insight-growth-summary {
   #monthly-insight .original-insight-track { grid-template-columns:1fr; gap:24px; }
 }
 
-/* Restore the spaced About wordmark shown in the reference. */
-#approach .approach-wordmark {
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  font-weight:600;
-  letter-spacing:.24em;
-}
 /* Soften only the people, time and place illustrations in the last card. */
 #monthly-insight .insight-art-frame .insight-icons-soft {
   filter:saturate(.78);
@@ -835,9 +829,6 @@ body #monthly-insight .insight-growth-summary {
   pointer-events:none;
 }
 
-/* Tighten the TRACE ME wordmark while keeping its purple period. */
-#approach .approach-wordmark { letter-spacing:.08em; }
-#approach .approach-wordmark .title-period { letter-spacing:0; }
 
 /* Match the first two visible card borders to the third card. */
 @media(min-width:701px) {
