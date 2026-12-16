@@ -420,70 +420,6 @@ body .navigation { left:clamp(28px,7.5vw,160px); right:clamp(28px,7.5vw,160px); 
  #bloom-calendar .bloom-calendar-art { width:100%; }
 }
 
-/* Bloom Calendar: a quiet framed surface, matching the feature artwork. */
-#bloom-calendar .bloom-calendar-art {
-  width:min(100%, 960px);
-  margin-inline:auto;
-  padding:clamp(20px, 3vw, 36px) clamp(14px, 3vw, 32px) 24px;
-  border:1px solid rgba(190,188,202,.42);
-  border-radius:16px;
-  background:
-    radial-gradient(ellipse 46% 28% at 0% 0%, rgba(121,76,207,.16), transparent 72%),
-    radial-gradient(ellipse 30% 22% at 1% 0%, rgba(52,178,186,.12), transparent 78%),
-    #050507;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-}
-#bloom-calendar .calendar-month-control { margin-bottom:22px; }
-#bloom-calendar .calendar-weekdays { border-bottom-color:rgba(190,188,202,.22); }
-#bloom-calendar .calendar-date { border-top-color:transparent; border-radius:10px; }
-#bloom-calendar .calendar-date:hover { background:rgba(255,255,255,.045); }
-@media(max-width:650px) {
-  #bloom-calendar .bloom-calendar-art { padding:18px 10px 14px; border-radius:14px; }
-  #bloom-calendar .calendar-month-control { margin-bottom:16px; }
-}
-
-/* Normalize the visible flower bounds while keeping each emotion stage distinct. */
-#bloom-calendar .calendar-date img.calendar-flower {
-  width:72px;
-  height:72px;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  object-position:center;
-  margin:0;
-}
-#bloom-calendar .calendar-flower--0 { transform:translate(0, 0) scale(1.92); }
-#bloom-calendar .calendar-flower--1 { transform:translate(1px, 1px) scale(.99); }
-#bloom-calendar .calendar-flower--2 { transform:translate(0, -2px) scale(.82); }
-#bloom-calendar .calendar-flower--3 { transform:translate(3px, -8px) scale(1.07); }
-#bloom-calendar .calendar-flower--4 { transform:translate(7px, -11px) scale(1.14); }
-#bloom-calendar .calendar-flower--5 { transform:translate(2px, -14px) scale(1.14); }
-@media(max-width:650px) {
-  #bloom-calendar .calendar-date img.calendar-flower { width:56px; height:56px; }
-  #bloom-calendar .calendar-flower--0 { transform:translate(0, 0) scale(1.92); }
-  #bloom-calendar .calendar-flower--1 { transform:translate(1px, 1px) scale(.99); }
-  #bloom-calendar .calendar-flower--2 { transform:translate(0, -1px) scale(.82); }
-  #bloom-calendar .calendar-flower--3 { transform:translate(3px, -6px) scale(1.07); }
-  #bloom-calendar .calendar-flower--4 { transform:translate(5px, -8px) scale(1.14); }
-  #bloom-calendar .calendar-flower--5 { transform:translate(1px, -10px) scale(1.14); }
-}
-
-/* Reduce every calendar flower while preserving the per-stage silhouettes. */
-#bloom-calendar .calendar-flower--0 { transform:translate(0, 0) scale(1.05); }
-#bloom-calendar .calendar-flower--1 { transform:translate(1px, 1px) scale(.54); }
-#bloom-calendar .calendar-flower--2 { transform:translate(0, -1px) scale(.45); }
-#bloom-calendar .calendar-flower--3 { transform:translate(2px, -4px) scale(.59); }
-#bloom-calendar .calendar-flower--4 { transform:translate(4px, -6px) scale(.63); }
-#bloom-calendar .calendar-flower--5 { transform:translate(1px, -7px) scale(.63); }
-@media(max-width:650px) {
-  #bloom-calendar .calendar-flower--0 { transform:translate(0, 0) scale(1.05); }
-  #bloom-calendar .calendar-flower--1 { transform:translate(1px, 1px) scale(.54); }
-  #bloom-calendar .calendar-flower--2 { transform:translate(0, -1px) scale(.45); }
-  #bloom-calendar .calendar-flower--3 { transform:translate(2px, -3px) scale(.59); }
-  #bloom-calendar .calendar-flower--4 { transform:translate(3px, -4px) scale(.63); }
-  #bloom-calendar .calendar-flower--5 { transform:translate(1px, -5px) scale(.63); }
-}
-
 /* Recommendation cards: compact editorial header and a tactile, scannable practice guide. */
 #monthly-overview .month-recommendations .insight-practices { gap:18px; padding:20px 0 0; }
 #monthly-overview .month-recommendations .insight-practices details,
@@ -607,21 +543,6 @@ body .navigation { left:clamp(28px,7.5vw,160px); right:clamp(28px,7.5vw,160px); 
 }
 
 
-/* Give the calendar grid a taller, more deliberate rhythm on large displays. */
-@media(min-width:701px) {
-  #bloom-calendar .calendar-date {
-    height:clamp(98px,calc((100svh - 160px)/5),154px);
-  }
-  #bloom-calendar .calendar-dates { row-gap:14px; }
-  #bloom-calendar .bloom-calendar-art { padding-bottom:36px; }
-}
-@media(max-width:700px) {
-  #bloom-calendar .calendar-date {
-    height:clamp(72px,calc((100svh - 280px)/5),100px);
-  }
-  #bloom-calendar .calendar-dates { row-gap:8px; }
-}
-
 /* Match the recommendation cards to the site's restrained insight-card system. */
 #monthly-overview .month-recommendations .insight-practices {
   grid-auto-rows:1fr;
@@ -721,29 +642,6 @@ body.booth-invitation-in-view .navigation {
   opacity:0 !important;
   pointer-events:none !important;
   transform:translateY(-120%) !important;
-}
-
-/* Restore the calendar flowers to their original November scale. */
-#bloom-calendar .calendar-date img.calendar-flower {
-  width:68px !important;
-  height:68px !important;
-  min-width:0;
-  max-width:68px !important;
-  min-height:0;
-  max-height:68px !important;
-  transform:none !important;
-  object-fit:contain;
-  object-position:center;
-  justify-self:center;
-  align-self:center;
-}
-@media(max-width:650px) {
-  #bloom-calendar .calendar-date img.calendar-flower {
-    width:56px !important;
-    height:56px !important;
-    max-width:56px !important;
-    max-height:56px !important;
-  }
 }
 
 .navigation .wordmark .title-period {
