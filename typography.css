@@ -784,3 +784,22 @@ body.live-navigation-active .navigation::before {
 body #monthly-insight .insight-growth-summary {
  font-size:var(--type-body); line-height:1.8; letter-spacing:var(--korean-tracking);
 }
+
+/* Align navigation and insight card borders with the shared content gutter. */
+body .navigation {
+  left:var(--page-inset);
+  right:var(--page-inset);
+}
+#monthly-insight > .original-insight-gallery {
+  width:100%;
+  max-width:none;
+  left:auto;
+  transform:none;
+  margin-inline:0;
+}
+#monthly-insight .original-insight-track {
+  gap:clamp(12px,2vw,28px);
+}
+#monthly-insight .insight-art-frame {
+  width:100%;
+}
