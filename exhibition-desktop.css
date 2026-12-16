@@ -151,3 +151,9 @@
   padding-top:0;
 }
 #monthly-insight.insight-section, #me { scroll-margin-top:0; }
+
+/* Use the same horizontal inset as the chapter content. */
+body > .navigation {
+  left:var(--page-inset);
+  right:var(--page-inset);
+}
