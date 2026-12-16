@@ -723,3 +723,36 @@ body.booth-invitation-in-view .navigation {
   #bloom-calendar .calendar-date i { width:22px; height:22px; }
   #bloom-calendar .calendar-dates { row-gap:3px; }
 }
+
+/* Each recommendation page fills its reading frame. */
+#monthly-overview .month-recommendations {
+  box-sizing:border-box;
+  min-height:100svh;
+  padding-top:var(--feature-content-top);
+  padding-bottom:clamp(24px,4svh,48px);
+}
+#monthly-overview .month-recommendations .insight-next-heading { margin-top:0; }
+/* Keep the calendar explanation together in a readable card. */
+#bloom-calendar .bloom-calendar-caption {
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(16px,3vw,40px);
+  align-items:center;
+  padding:clamp(16px,2.2vw,28px);
+  border:1px solid rgba(190,188,202,.25);
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(120,91,178,.12),transparent 65%),#08080b;
+}
+#bloom-calendar .bloom-calendar-caption > p[lang] { margin:0; }
+#bloom-calendar .bloom-calendar-caption .bloom-calendar-english { margin:10px 0 0; }
+@media(max-width:700px) {
+  #bloom-calendar .bloom-calendar-caption { grid-template-columns:1fr; gap:12px; }
+}
+
+/* Keep settled feature pages within their own viewport. */
+#features, #bloom-calendar, #monthly-insight, #me {
+  box-sizing:border-box;
+  min-height:100svh;
+}
+#monthly-insight, #me { padding-bottom:clamp(24px,4svh,48px); }

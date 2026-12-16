@@ -24,13 +24,23 @@
    const top=pin?pin.start:section.getBoundingClientRect().top+scrollY;
    if(pin&&section.id==='about-transition'){points.push(pin.start+2);return;}
    const height=section.offsetHeight;
-   if(height<=innerHeight*1.15){points.push(top+(height-innerHeight)/2);return;}
+   if(height<=innerHeight*1.15){points.push(top);return;}
    points.push(top);
    // Long chapters retain all their content instead of jumping to their end.
    const end=top+height-innerHeight;
    const steps=Math.ceil((end-top)/(innerHeight*.8));
    for(let i=1;i<=steps;i++)points.push(top+(end-top)*i/steps);
   });
+  const recommendations=document.querySelector('.month-recommendations');
+  if(visible(recommendations)){
+   const start=recommendations.getBoundingClientRect().top+scrollY;
+   const end=start+recommendations.offsetHeight;
+   const overview=document.querySelector('#monthly-overview');
+   const overviewStart=overview.getBoundingClientRect().top+scrollY;
+   for(let i=points.length-1;i>=0;i--)if(points[i]>overviewStart&&points[i]<end)points.splice(i,1);
+   points.push(start);
+   for(let p=start+innerHeight*.8;p<end-innerHeight*.2;p+=innerHeight*.8)points.push(p);
+  }
   const about=document.querySelector('#about');
   const trigger=window.ScrollTrigger?.getAll().find(t=>t.trigger===about);
   if(trigger){
@@ -64,9 +74,6 @@
   if(embeddedGesture)return;
   settleTimer=setTimeout(()=>{
    if(frame||excluded(document.body))return;
-   // Keep native reading flow through the recommendation cards.
-   const cards=document.querySelector('.month-recommendations');
-   if(cards){const b=cards.getBoundingClientRect();if(b.top<innerHeight && b.bottom>0)return;}
    const points=stops();
    const nearest=points.reduce((best,p)=>Math.abs(p-scrollY)<Math.abs(best-scrollY)?p:best,Infinity);
    if(!Number.isFinite(nearest)||Math.abs(nearest-scrollY)<2)return;
