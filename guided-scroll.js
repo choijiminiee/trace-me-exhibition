@@ -66,9 +66,9 @@
   const difference=target-scrollY;
   let next=target;
   if(!reduce.matches && aligning && lockedUntil){
-   // A fixed duration keeps long and short page changes equally quick.
+   const stepDuration=processStep?340:600;
    const t=Math.max(0,Math.min(1,(now-stepStart)/stepDuration));
-   const eased=(1-Math.cos(Math.PI*t))/2;
+   const eased=processStep?t*(2-t):(1-Math.cos(Math.PI*t))/2;
    next=stepFrom+(target-stepFrom)*eased;
   }else if(!reduce.matches && Math.abs(difference)>=.5){
    next=scrollY+difference*(1-Math.exp(-dt/(aligning?160:95)));
@@ -107,11 +107,14 @@
   const pin=window.ScrollTrigger?.getAll().find(t=>t.trigger===question&&t.pin);
   return pin?Math.round(pin.start+2):Math.round(question.getBoundingClientRect().top+scrollY);
  }
- const stepDuration=600, gestureGap=80;
+ const gestureGap=80;
+ let processStep=false;
  let lockedUntil=0, stepStart=0, stepFrom=0;
  function stepTo(point){
   cancel();
   stepFrom=scrollY;
+  const range=processRange();
+  processStep=range && Math.min(stepFrom,point)>=range.start-1 && Math.max(stepFrom,point)<=range.end+1;
   stepStart=performance.now();
   lockedUntil=stepStart+gestureGap;
   target=point;
