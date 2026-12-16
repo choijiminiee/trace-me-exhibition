@@ -78,7 +78,7 @@
   #tablet-photo-booth .booth-flow-back {top:calc(20 * var(--exhibit-unit));font-size:var(--type-label);}
 
   /* Keep explanatory cards large enough to read from the exhibition position. */
-  #features .features-content {padding-top:calc(var(--feature-menu-top) + 100 * var(--exhibit-unit));padding-bottom:calc(24 * var(--exhibit-unit));}
+  #features .features-content {padding-bottom:calc(24 * var(--exhibit-unit));}
   #features .feature-bar-slot {height:0;min-height:0 !important;}
   .features-tabs button {font-size:var(--type-label);}
   .features-tabs button span {font-size:calc(20 * var(--exhibit-unit));}
@@ -112,3 +112,42 @@
   body.shared-booth .visitor-consent :is(.visitor-bloom-eyebrow,figcaption) {font-size:var(--type-label);}
   body.shared-booth .visitor-consent button {font-size:var(--type-label);}
 }
+
+
+/* Align feature chapter content below the two navigation rows. */
+:root {
+  --primary-nav-bottom:calc(clamp(22px, 2.3vh, 28px) + 28px);
+  --feature-tabs-height:22px;
+  --feature-content-top:calc(var(--primary-nav-bottom) + var(--feature-tabs-height) + 16px);
+}
+.features-tabs.is-pinned { top:calc(var(--primary-nav-bottom) + 4px); }
+#features .features-content {
+  padding-top:var(--feature-content-top);
+}
+#features .feature-bar-slot {
+  position:absolute;
+  top:calc(var(--primary-nav-bottom) + 4px);
+  left:var(--page-inset);
+  right:var(--page-inset);
+  height:0;
+  min-height:0 !important;
+}
+#bloom-calendar, #monthly-overview, #monthly-insight.insight-section, #me {
+  padding-top:var(--feature-content-top);
+  scroll-margin-top:0;
+}
+
+#features .feature-bar-slot .features-tabs {
+  margin:0;
+  padding-block:2px;
+}
+#features .feature-bar-slot .features-tabs button {
+  padding-block:0;
+  font-size:clamp(10px,.72vw,12px);
+}
+#features .feature-bar-slot .features-tabs button span { font-size:clamp(10px,.72vw,12px); }
+
+#monthly-insight > .insight-section-heading, #me > .insight-section-heading {
+  padding-top:0;
+}
+#monthly-insight.insight-section, #me { scroll-margin-top:0; }

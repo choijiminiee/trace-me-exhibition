@@ -38,6 +38,20 @@
   barSlot.className = 'feature-bar-slot';
   featureBar.before(barSlot);
   barSlot.append(featureBar);
+  // Measure the fixed navigation so every feature chapter starts on the same line.
+  const navigation = document.querySelector('body > .navigation');
+  function measureNavigation() {
+    if (!navigation) return;
+    const root = document.documentElement;
+    const nav = navigation.getBoundingClientRect();
+    root.style.setProperty('--primary-nav-bottom', `${nav.bottom}px`);
+    root.style.setProperty('--feature-tabs-height', `${featureBar.getBoundingClientRect().height}px`);
+  }
+  const navResizeObserver = new ResizeObserver(measureNavigation);
+  if (navigation) navResizeObserver.observe(navigation);
+  navResizeObserver.observe(featureBar);
+  window.addEventListener('resize', measureNavigation);
+  measureNavigation();
   const destinations = ['features', 'bloom-calendar', 'monthly-overview', 'monthly-insight'];
   tabs.forEach((tab, index) => tab.setAttribute('aria-controls', index === 0 ? 'feature-panel' : destinations[index]));
   function highlightFeature(index) {
