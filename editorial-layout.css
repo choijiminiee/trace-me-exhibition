@@ -950,7 +950,7 @@ body .navigation .wordmark .title-period {
 /* Give the three monthly recommendations equal room to breathe. */
 #monthly-overview .month-recommendations .insight-practices details.recommendation-card {
   box-sizing:border-box;
-  min-height:clamp(340px,30vw,460px);
+  min-height:clamp(520px,42vw,680px);
 }
 #monthly-overview .month-recommendations .practice-guide {
   margin-top:clamp(24px,2.2vw,34px);
@@ -963,6 +963,6 @@ body .navigation .wordmark .title-period {
 }
 @media(max-width:699px) {
   #monthly-overview .month-recommendations .insight-practices details.recommendation-card {
-    min-height:0;
+    min-height:460px;
   }
 }
