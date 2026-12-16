@@ -862,3 +862,19 @@ body .navigation .wordmark .title-period {
 @media(max-width:699px), (max-height:600px) {
   #monthly-overview .month-recommendations { justify-content:flex-start; }
 }
+
+/* Match the About wordmark to the navigation lettering. */
+#approach .approach-wordmark {
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-weight:600;
+  letter-spacing:.24em;
+}
+body .navigation .wordmark .title-period {
+  font-size:inherit;
+  width:.24em;
+  height:.24em;
+  vertical-align:baseline;
+  margin-left:.04em;
+  color:transparent;
+  background:#b38aff;
+}
