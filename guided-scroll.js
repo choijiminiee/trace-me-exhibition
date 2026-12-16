@@ -10,6 +10,11 @@
   const start=runway.getBoundingClientRect().top+scrollY;
   return {start,end:start+Math.max(0,runway.offsetHeight-innerHeight)};
  }
+ function inProcessIntro(){
+  const section=document.getElementById('system');
+  const range=processRange();
+  return visible(section) && range && section.getBoundingClientRect().top<=1 && scrollY<=range.start+1;
+ }
  function inProcess(){
   const range=processRange();
   return range&&scrollY>=range.start-2&&scrollY<range.end;
@@ -80,7 +85,7 @@
  function scheduleAlign(){
   clearTimeout(settleTimer);
   // A short upward gesture must not snap back into the iframe it just left.
-  if(embeddedGesture)return;
+  if(embeddedGesture || inProcessIntro() || inProcess())return;
   settleTimer=setTimeout(()=>{
    if(frame||excluded(document.body))return;
    const points=stops();
@@ -154,6 +159,11 @@
  }
  window.addEventListener('wheel',event=>{
   if(event.defaultPrevented||event.ctrlKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY)||excluded(event.target))return;
+  // Let the browser carry the introduction straight into the horizontal track.
+  if(inProcessIntro() && (event.deltaY>0 || document.getElementById("system").getBoundingClientRect().top < -1) && (!aligning || !lockedUntil)){
+   cancel();
+   return;
+  }
   event.preventDefault();
   const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1;
   moveBy(event.deltaY*unit);
@@ -162,7 +172,7 @@
  let touch=null;
  window.addEventListener('touchstart',event=>{
   touch=null;
-  if(event.touches.length!==1||excluded(event.target)||inProcess()||scrollY<gateStart()-4)return;
+  if(event.touches.length!==1||excluded(event.target)||inProcessIntro()||inProcess()||scrollY<gateStart()-4)return;
   const finger=event.touches[0];
   touch={x:finger.clientX,y:finger.clientY,moved:false};
  },{passive:true});
