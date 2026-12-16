@@ -919,3 +919,19 @@ body > .features-tabs.is-pinned {
     top:-0.52817%;
   }
 }
+
+@media (min-width:1100px) and (min-height:800px) {
+  #monthly-overview .month-recommendations .insight-practices details {
+    min-height:clamp(350px,39dvh,430px);
+    padding-block:clamp(28px,3.4dvh,40px);
+  }
+  #monthly-overview .month-recommendations .insight-practices summary p {
+    padding-top:20px;
+    font-size:14px;
+  }
+  #monthly-overview .month-recommendations .practice-guide { margin-top:30px; }
+  #monthly-overview .month-recommendations .practice-guide-title { margin-bottom:16px; }
+  #monthly-overview .month-recommendations .practice-guide-title strong { font-size:16px; }
+  #monthly-overview .month-recommendations .practice-guide ol { gap:14px; }
+  #monthly-overview .month-recommendations .practice-guide li { font-size:14px; line-height:1.8; }
+}
