@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="TRACE ME 졸업전시 — Hero 레이아웃 시안">
+    <title>TRACE ME — Hero Study</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23050505' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23eee' font-family='Arial' font-size='18'%3ET%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=both-menus-slightly-lower-2">
+    <script src="script.js?v=idle-replay-27" defer></script>
+    <link rel="stylesheet" href="intro-loader.css?v=original-wordmark-4">
+    <script src="intro-loader.js?v=idle-replay-24" defer></script>
+      <link rel="stylesheet" href="emotion-states.css?v=center-hint-03">
+    <script src="emotion-states.js" defer></script>
+      <link rel="stylesheet" href="live-trace-intro.css?v=booth-cursor-102">
+    <script src="live-trace-intro.js?v=idle-replay-105" defer></script>
+
+    <link rel="stylesheet" href="booth-flow.css?v=1">
+  </head>
+  <body class="intro-loading shared-booth">
+      <header class="navigation">
+        <h1 class="wordmark"><button class="scene-home" data-scroll-target="hero" type="button" aria-label="TRACE ME — Hero로 돌아가기">TRACE ME<span class="title-period" aria-hidden="true">.</span></button></h1>
+<nav aria-label="TRACE ME 섹션 메뉴"><button type="button" data-scroll-target="about">ABOUT</button><button type="button" data-scroll-target="system">SYSTEM</button><button type="button" data-scroll-target="live-trace">LIVE TRACE</button><button type="button" data-scroll-target="features">FEATURES</button><a href="#photo-booth-entry" data-scroll-target="photo-booth-entry">PHOTO BOOTH</a></nav>
+      </header>
+    <div id="intro" class="intro-loader" role="status" aria-label="TRACE ME 로딩 중">
+      <div class="intro-loader-content">
+        <video class="intro-loader-flower" src="public/flower-videos/loading-flower04.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+        <p class="intro-loader-wordmark"><span class="intro-loader-trace">TRACE</span> <span class="intro-loader-me">ME<span class="intro-loader-period title-period">.</span></span></p>
+      </div>
+    </div>
+    <!-- Hero: independent section module -->
+    <section id="hero" class="hero" aria-label="TRACE ME Hero 레이아웃 시안">
+      <div class="hero-red-rectangle" aria-hidden="true"></div>
+
+
+      <div class="hero-copy">
+        <h2 class="copy-title"><span>TRACE</span><span>YOURSELF<span class="hero-period title-period">.</span></span></h2>
+        <p class="copy-description">Collect your moments.<br>Understand your emotions.</p>
+      </div>
+
+      <div class="hero-flower-stage">
+        <div class="hero-flower" role="slider" tabindex="0" aria-label="Flower lifecycle — bud, bloom, fade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-describedby="bloom-hint">
+          <canvas class="flower-layer" width="960" height="960" aria-hidden="true"></canvas>
+        </div>
+        <p id="bloom-hint"><span class="bloom-hint-direction"><span aria-hidden="true">←</span> MOVE YOUR CURSOR <span aria-hidden="true">→</span></span><small>MOVE LEFT &amp; RIGHT TO BLOOM</small></p>
+      </div>
+
+    </section>
+    <section id="about" class="about-experience" aria-labelledby="about-title">
+      <div class="about-camera">
+        <div class="about-perspective"><div class="about-matrix"></div></div>
+        <div class="about-intro about-foreground">
+          <h2 id="about-title"><span>WE CAPTURE</span><span>OUR LIVES</span></h2>
+          <p class="about-korean">우리는 매일 수많은 순간을 사진으로 남깁니다.<br>하지만 그 기록이 나에 대해 무엇을 말하는지는<br>쉽게 알 수 없습니다.</p>
+        </div>
+        <div class="about-question about-foreground" aria-hidden="true">
+          <h3><span class="about-reveal"><strong>THOUSANDS<br>OF PHOTOS</strong></span><span class="about-reveal"><span>BUT WHAT DO<br>THEY SAY<br>ABOUT YOU?</span></span></h3>
+        </div>
+        <div class="about-discovery about-foreground" aria-live="polite" aria-atomic="true"></div>
+        <div class="about-final about-foreground" aria-hidden="true" inert>
+          <p class="about-eyebrow">A DIFFERENT WAY TO SEE</p>
+          <h3>WHAT IF<br>YOUR PHOTOS<br><strong>COULD EXPLAIN YOU?</strong></h3>
+          <p>TRACE ME turns memories into emotional patterns.</p>
+          <button type="button" data-scroll-target="system">EXPLORE THE SYSTEM ↓</button>
+        </div>
+        <div class="about-guide"><span class="about-guide-text"></span><span class="about-discovered">00 / 03 DISCOVERED</span><button class="about-continue" type="button" hidden>CONTINUE THE TRACE →</button></div>
+      </div>
+    </section>
+
+    <section id="about-transition" class="about-transition" aria-labelledby="about-transition-title">
+      <div class="about-transition-copy">
+        <h2 id="about-transition-title"><span>WHAT IF YOUR <em class="about-question-accent">PHOTOS</em></span><span>COULD <em class="about-question-accent">EXPLAIN YOU?</em></span></h2>
+        <p>What if a memory could become emotional data?</p>
+      </div>
+    </section>
+
+    <section id="approach" class="exhibit-approach" aria-labelledby="approach-about-title">
+      <div class="approach-about-intro">
+        <div class="approach-about-brand">
+          <h2 id="approach-about-title" class="approach-about-heading">ABOUT</h2>
+          <p class="approach-wordmark" aria-label="TRACE ME">TRACE ME<span class="title-period" aria-hidden="true">.</span></p>
+        </div>
+        <p class="approach-about-description">Trace Me는 사진 속 감정 신호를 분석하고,<br>순간들을 감정의 흐름과 패턴으로 변환해<br>사용자가 자신을 새롭게 이해하도록 돕는 기록 시스템입니다.</p>
+      </div>
+      <h3 class="approach-about-title"><span class="approach-line"><span class="approach-word">TRACE ME</span> TURNS</span><span class="approach-line"><span class="approach-word">MEMORIES</span> INTO</span><span class="approach-line"><span class="approach-word">EMOTIONAL</span> INSIGHT</span></h3>
+    </section>
+
+
+    <section id="emotion-states" class="emotion-states" aria-labelledby="emotion-states-title">
+      <h2 id="emotion-states-title">SYSTEM / EMOTION STATES</h2>
+      <div class="emotion-stage">
+        <div class="emotion-orbit">
+          <div class="emotion-center"><p class="emotion-states-intro"><b class="emotion-intro-lead">꽃의 여섯 단계로 감정의 흐름을 표현합니다.</b><br>꽃을 눌러 각 단계가 담은 감정을 살펴보세요.</p><p class="emotion-hint"><strong>CLICK A FLOWER ↗</strong></p></div>
+          <div id="emotion-detail" class="emotion-detail" aria-live="polite" hidden></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="system" class="exhibit-system" aria-label="TRACE ME PROCESS">
+      <div class="process-camera-heading"><p>TRACE ME PROCESS</p><h2>6 STEPS TO<br>UNDERSTAND YOURSELF<span class="title-period">.</span></h2><p>사진 속 순간을 수집하고, 감정을 분석해 패턴을 발견하고,<br>변화하는 나를 이해합니다.</p></div>
+      <div class="process-runway">
+        <div class="process-camera">
+          <ol class="process-world">
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>01 / MOMENT</h3><div class="process-action"><strong>Capture</strong><span>순간을 수집하다</span></div><p class="process-description">사진에서 감정의 단서를 수집하고 상황을 기록합니다.<span class="process-description-detail">표정과 함께 사진 속 사람, 장소, 활동을 살펴보며 그 순간의 맥락을 모읍니다.</span></p></div></li>
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>02 / BLOOM</h3><div class="process-action"><strong>Translate</strong><span>감정을 꽃으로 변환하다</span></div><p class="process-description">수집된 감정을 Trace Me만의 꽃 언어로 변환합니다.<span class="process-description-detail">봉오리부터 만개, 시듦까지 여섯 단계의 꽃으로 하루의 감정을 시각화합니다.</span></p></div></li>
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>03 / FLOW</h3><div class="process-action"><strong>Observe</strong><span>흐름을 관찰하다</span></div><p class="process-description">일, 주, 월 단위로 감정의 흐름과 리듬을 관찰합니다.<span class="process-description-detail">날짜별로 쌓인 꽃을 따라 감정이 달라진 시기와 자주 나타나는 상태를 살펴봅니다.</span></p></div></li>
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>04 / PATTERN</h3><div class="process-action"><strong>Connect</strong><span>패턴을 발견하다</span></div><p class="process-description">사진 속 요소들의 관계를 분석해 반복되는 패턴을 발견합니다.<span class="process-description-detail">어떤 사람과 장소, 활동이 비슷한 감정과 함께 나타나는지 연결해 봅니다.</span></p></div></li>
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>05 / INSIGHT</h3><div class="process-action"><strong>Understand</strong><span>나를 이해하다</span></div><p class="process-description">반복되는 패턴을 통해 나의 성향과 감정을 이해합니다.<span class="process-description-detail">나를 즐겁게 하는 경험과 편안하게 만드는 순간을 돌아보며, 나만의 취향을 발견합니다.</span></p></div></li>
+            <li><span class="process-stem" aria-hidden="true"></span><span class="process-dot" aria-hidden="true"></span><div class="process-step-copy"><h3>06 / CHANGE</h3><div class="process-action"><strong>Trace</strong><span>변화를 발견하다</span></div><p class="process-description">시간에 따른 감정과 패턴의 변화를 확인합니다.<span class="process-description-detail">이전 기록과 지금을 비교하며 달라진 관심사와 일상의 작은 변화를 따라갑니다.</span></p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="live-trace" class="live-trace" aria-labelledby="live-trace-title">
+      <header class="live-intro">
+        <h2 id="live-trace-title">Watch your flower bloom with face tracking<span class="title-period">.</span></h2>
+        <p class="live-description">눈·입·눈썹의 움직임을 실시간으로 읽어, 표정의 변화를 꽃의 움직임으로 보여줍니다.<br>표정을 바꾸면 꽃이 피고 지고, 기본 표정으로 돌아오면 다시 봉오리가 됩니다.</p>
+      </header>
+
+      <div class="live-preview-mount" data-preview-host="live">
+      <div id="shared-live-preview" class="live-experience" data-live-preview="shared" data-mode="live">
+        <div class="live-camera-area">
+          <div class="live-camera-heading"><p class="live-label">LIVE MIRROR</p><p class="live-face-status" role="status" aria-live="polite">CAMERA OFF</p></div>
+          <div class="live-camera-placeholder">
+            <video class="live-camera-video" autoplay playsinline muted hidden aria-label="실시간 포트레이트 영상"></video>
+            <span class="portrait-guide" aria-hidden="true"></span>
+            <span class="portrait-countdown" role="status" aria-live="polite" hidden></span>
+          <div class="portrait-footer live-preview-controls">
+            <div class="portrait-controls">
+            <div class="portrait-timers booth-only" role="group" aria-label="촬영 타이머 — 다시 누르면 해제"><svg class="portrait-timer-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="11" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 7v4l2 1.5M7.5 1.5h5M10 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><button type="button" data-capture-delay="3" aria-pressed="false" aria-label="3초 타이머 — 다시 누르면 해제">3s</button><button type="button" data-capture-delay="5" aria-pressed="false" aria-label="5초 타이머 — 다시 누르면 해제">5s</button></div>
+            <button class="portrait-capture booth-only" type="button" disabled title="사진 촬영" aria-label="CAPTURE MOMENT">CAPTURE MOMENT</button>
+            <button class="live-camera-start" type="button">START CAMERA</button>
+
+            <button type="button" class="live-camera-stop" disabled>CAMERA OFF</button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="live-relationship" aria-hidden="true"></div>
+        <div class="live-flower-area">
+          <div class="live-bloom-card"><p class="bloom-card-label">TRACE ME / LIVE BLOOM</p><div class="live-flower-stage">
+            <img src="public/hero-sequence/frame-001.jpg" alt="오팔빛 TRACE ME 꽃"
+              width="972" height="952" loading="lazy" draggable="false">
+          </div>
+          <div class="live-expression-scale" aria-label="봉오리부터 시듦까지의 꽃 진행도">
+            <div class="live-scale-labels"><span>BUD</span><span class="live-scale-line" aria-hidden="true"></span><span>FADE</span></div>
+          </div>
+          </div>
+          <aside class="visitor-trace booth-only"><button type="button" class="visitor-trace-open" aria-haspopup="dialog" aria-controls="visitor-trace-screen">VISITOR TRACE ↗</button></aside>
+        </div>
+      </div>
+      </div>
+    </section>
+    <!-- Features: independent section module -->
+    <section id="features" class="features-scene" aria-labelledby="features-title">
+      <div class="daily-sparkles" aria-hidden="true"><i style="--x:7%;--y:13%;--delay:-0s;--duration:6s"></i><i style="--x:24%;--y:7%;--delay:-1s;--duration:7s"></i><i style="--x:46%;--y:19%;--delay:-2s;--duration:8s"></i><i style="--x:64%;--y:9%;--delay:-3s;--duration:9s" class="sparkle-cross"></i><i style="--x:85%;--y:17%;--delay:-4s;--duration:6s"></i><i style="--x:94%;--y:36%;--delay:-5s;--duration:7s"></i><i style="--x:12%;--y:67%;--delay:-6s;--duration:8s"></i><i style="--x:33%;--y:85%;--delay:-0s;--duration:9s"></i><i style="--x:54%;--y:73%;--delay:-1s;--duration:6s"></i><i style="--x:76%;--y:91%;--delay:-2s;--duration:7s"></i><i style="--x:88%;--y:69%;--delay:-3s;--duration:8s" class="sparkle-cross"></i><i style="--x:43%;--y:43%;--delay:-4s;--duration:9s"></i><i style="--x:68%;--y:52%;--delay:-5s;--duration:6s"></i><i style="--x:18%;--y:40%;--delay:-6s;--duration:7s"></i><i style="--x:96%;--y:88%;--delay:-0s;--duration:8s"></i><i style="--x:57%;--y:94%;--delay:-1s;--duration:9s"></i><i style="--x:4%;--y:91%;--delay:-2s;--duration:6s" class="sparkle-cross"></i><i style="--x:81%;--y:39%;--delay:-3s;--duration:7s"></i></div>
+      <div class="features-content">
+        <div class="features-tabs" role="tablist" aria-label="App features"><button id="feature-tab-0" role="tab" aria-selected="true" aria-controls="feature-panel" tabindex="0" data-archive-feature="0">01 <span>DAILY EMOTION CARD</span></button><button id="feature-tab-1" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-archive-feature="1">02 <span>BLOOM CALENDAR</span></button><button id="feature-tab-2" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-archive-feature="2">03 <span>MONTHLY OVERVIEW</span></button><button id="feature-tab-3" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-archive-feature="3">04 <span>INSIGHT / ME</span></button></div>
+        <p class="features-index">FEATURES / THE APP</p>
+
+
+        <div id="feature-panel" class="feature-panel" role="tabpanel" aria-labelledby="feature-tab-0">
+          <div class="feature-copy">
+            <h3 id="features-title">Daily Emotion Card</h3><p class="feature-concept">Turn each moment into an emotional record.</p>
+            <p class="daily-korean-description" lang="ko">사진 속 감정 신호를 분석하여 하루의 감정을 꽃의 개화 단계로 변환합니다. 사용자는 자신의 감정 상태를 직관적으로 확인할 수 있으며, 이러한 기록은 이후 감정 캘린더와 인사이트 분석의 기반 데이터로 활용됩니다.</p>
+
+
+          </div>
+          <figure class="feature-image daily-slider" role="region" aria-roledescription="card stack" aria-label="Daily Emotion Cards">
+
+            <div class="missing-ui" hidden><span>APP SCREEN / ASSET PENDING</span><p>실제 앱 UI 이미지 준비 중</p></div>
+            <div class="daily-window" aria-label="감정 카드 덱 — 카드를 선택해 앞으로 가져오기">
+              <div class="daily-track">
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 01" aria-pressed="true"><img src="public/flower-cards/card01.png" alt="Daily Emotion Card 01" draggable="false"></button>
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 02" aria-pressed="false"><img src="public/flower-cards/card02.png" alt="Daily Emotion Card 02" draggable="false"></button>
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 03" aria-pressed="false"><img src="public/flower-cards/card03.png" alt="Daily Emotion Card 03" draggable="false"></button>
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 04" aria-pressed="false"><img src="public/flower-cards/card04.png" alt="Daily Emotion Card 04" draggable="false"></button>
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 05" aria-pressed="false"><img src="public/flower-cards/card05.png" alt="Daily Emotion Card 05" draggable="false"></button>
+                <button class="daily-card" type="button" aria-label="Daily Emotion Card 06" aria-pressed="false"><img src="public/flower-cards/card06.png" alt="Daily Emotion Card 06" draggable="false"></button>
+              </div>
+              <p class="daily-swipe-hint">CLICK A CARD TO SEE THE NEXT <span aria-hidden="true">→</span><small>Or swipe left and right</small></p>
+            </div>
+
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="bloom-calendar" aria-labelledby="bloom-calendar-title">
+      <header><p class="features-index">FEATURES / THE APP</p></header>
+            <div class="bloom-calendar-view">
+              <div class="bloom-calendar-caption">
+                <div class="bloom-calendar-copy">
+                  <h2 id="bloom-calendar-title">Bloom Calendar</h2>
+                  <p class="bloom-calendar-english">TRACK YOUR DAILY EMOTIONS.<span class="bloom-calendar-subtitle">See your monthly patterns.</span></p>
+                </div>
+                <p lang="ko">매일의 감정을 꽃의 6단계 개화 과정으로 기록하고, 이를 달력 위에 시각화하여 한 달 동안 반복된 감정 패턴과 분포를 직관적으로 확인할 수 있습니다.</p>
+              </div>
+              <div class="bloom-calendar-art" role="group" aria-label="2026년 5월 꽃 기록 캘린더">
+                <img class="bloom-calendar-month" src="public/bloom-calendar/Group 1707485033.png" alt="2026년 5월" width="372" height="67">
+                <img class="bloom-calendar-grid" src="public/bloom-calendar/Group 1707485034.png" alt="날짜마다 기록된 여섯 가지 꽃 상태" width="959" height="996" loading="lazy">
+              </div>
+
+            </div>
+    </section>
+
+    <section id="monthly-overview" aria-labelledby="monthly-title">
+      <div class="monthly-inner">
+        <header class="monthly-heading"><p class="monthly-eyebrow">FEATURES / THE APP</p></header>
+        <div class="month-story">
+          <div class="month-story-copy"><h2 id="monthly-title">Monthly Overview</h2><p class="month-kicker">YOUR MONTH IN BLOOM</p><p class="month-lead">기쁨으로 채운 10월.</p><p class="month-body">하루하루 남긴 꽃을 모아,<br>한 달의 감정과 변화를 살펴보세요.</p></div>
+          <figure class="month-flower"><img src="public/insight-icons/monthly-flower.png" alt="10월을 대표하는 오팔빛 꽃" loading="lazy"><figcaption>FULL BLOOM <span>이달의 대표 꽃</span></figcaption></figure>
+        </div>
+        <dl class="month-facts"><div><dt>기록한 날 <span>DAYS RECORDED</span></dt><dd>27<small> / 31 DAYS</small></dd></div><div><dt>가장 많이 나타난 감정 <span>TOP EMOTION</span></dt><dd>42<small>% 행복</small></dd></div><div><dt>최장 연속 기록 <span>LONGEST STREAK</span></dt><dd>10<small> DAYS</small></dd></div></dl>
+        <div class="month-analysis">
+          <section class="month-flow" aria-labelledby="month-flow-heading"><header><h3 id="month-flow-heading">Emotion flow</h3></header><svg viewBox="-30 0 780 284" role="img" aria-labelledby="month-flow-title month-flow-desc"><title id="month-flow-title">10월 감정 흐름</title><desc id="month-flow-desc">초반부터 중순까지 개화와 만개가 이어지고 후반에는 낙화와 시듦으로 내려갔다가 다시 상승하는 그래프입니다.</desc><defs><linearGradient id="month-line"><stop stop-color="#e9ad78"/><stop offset=".5" stop-color="#d89fc5"/><stop offset="1" stop-color="#9775dd"/></linearGradient></defs><g class="month-grid"><line x1="58" x2="688" y1="228" y2="228"/><line x1="58" x2="688" y1="193" y2="193"/><line x1="58" x2="688" y1="158" y2="158"/><line x1="58" x2="688" y1="123" y2="123"/><line x1="58" x2="688" y1="88" y2="88"/><line x1="58" x2="688" y1="53" y2="53"/></g><g class="month-axis"><text x="40" y="232" text-anchor="end">시듦</text><text x="40" y="197" text-anchor="end">낙화</text><text x="40" y="162" text-anchor="end">봉오리</text><text x="40" y="127" text-anchor="end">발아</text><text x="40" y="92" text-anchor="end">개화</text><text x="40" y="57" text-anchor="end">만개</text><text x="58" y="262">10/1</text><text x="205" y="262">10/8</text><text x="352" y="262">10/15</text><text x="499" y="262">10/22</text><text x="688" y="262" text-anchor="end">10/31</text></g><polyline points="58,140.5 100,116.0 142,67.0 184,53.0 226,70.5 268,84.5 310,119.5 352,102.0 394,88.0 436,98.5 478,105.5 520,123.0 562,154.5 604,109.0 646,175.5 688,91.5" fill="none" stroke="url(#month-line)" stroke-width="2.5"/><g fill="#cda5df"><circle cx="58" cy="140.5" r="4"><title>10월 1일 · 감정 흐름</title></circle><circle cx="100" cy="116.0" r="4"><title>10월 3일 · 감정 흐름</title></circle><circle cx="142" cy="67.0" r="4"><title>10월 5일 · 감정 흐름</title></circle><circle cx="184" cy="53.0" r="4"><title>10월 7일 · 감정 흐름</title></circle><circle cx="226" cy="70.5" r="4"><title>10월 9일 · 감정 흐름</title></circle><circle cx="268" cy="84.5" r="4"><title>10월 11일 · 감정 흐름</title></circle><circle cx="310" cy="119.5" r="4"><title>10월 13일 · 감정 흐름</title></circle><circle cx="352" cy="102.0" r="4"><title>10월 15일 · 감정 흐름</title></circle><circle cx="394" cy="88.0" r="4"><title>10월 17일 · 감정 흐름</title></circle><circle cx="436" cy="98.5" r="4"><title>10월 19일 · 감정 흐름</title></circle><circle cx="478" cy="105.5" r="4"><title>10월 21일 · 감정 흐름</title></circle><circle cx="520" cy="123.0" r="4"><title>10월 23일 · 감정 흐름</title></circle><circle cx="562" cy="154.5" r="4"><title>10월 25일 · 감정 흐름</title></circle><circle cx="604" cy="109.0" r="4"><title>10월 27일 · 감정 흐름</title></circle><circle cx="646" cy="175.5" r="4"><title>10월 29일 · 감정 흐름</title></circle><circle cx="688" cy="91.5" r="4"><title>10월 31일 · 감정 흐름</title></circle></g></svg><p class="month-chart-note">중순까지 활짝 피어났던 감정은<br>월말로 갈수록 잠시 쉬어가는 흐름을 보였어요.</p></section>
+          <section class="month-distribution" aria-labelledby="month-distribution-heading"><header><h3 id="month-distribution-heading">This month’s balance</h3><span>감정 분포</span></header><div class="month-distribution-list"><div class="month-emotion-row" style="--emotion-color:#b18aeb;--emotion-width:42%"><span>행복</span><div class="month-emotion-track"><i></i></div><strong>42<small>%</small></strong></div><div class="month-emotion-row" style="--emotion-color:#c99edc;--emotion-width:28%"><span>설렘</span><div class="month-emotion-track"><i></i></div><strong>28<small>%</small></strong></div><div class="month-emotion-row" style="--emotion-color:#dfb3ca;--emotion-width:17%"><span>평온</span><div class="month-emotion-track"><i></i></div><strong>17<small>%</small></strong></div><div class="month-emotion-row" style="--emotion-color:#a294b3;--emotion-width:8%"><span>슬픔</span><div class="month-emotion-track"><i></i></div><strong>8<small>%</small></strong></div><div class="month-emotion-row" style="--emotion-color:#807789;--emotion-width:5%"><span>우울</span><div class="month-emotion-track"><i></i></div><strong>5<small>%</small></strong></div></div><p class="month-chart-note">행복과 설렘이 한 달의 70%를 채웠어요.</p></section>
+        </div>
+
+      </div>
+      <div class="month-recommendations insight-section" aria-label="11월을 위한 제안">
+
+      <div class="insight-next-heading"><p class="insight-eyebrow">11월을 위한 제안</p><h3>균형을 위한 <em>‘회복’</em>에 집중해보세요<span class="title-period">.</span></h3><p>10월의 감정 흐름을 바탕으로, 일상의 균형을 위한 세 가지 습관을 추천해요.</p></div>
+      <div class="insight-practices">
+        <details class="recommendation-card"><summary><span class="practice-symbol" aria-hidden="true"><img src="public/insight-icons/rest.png" alt="" width="44" height="44"></span><span>01 / REST</span><h4>충분한 휴식</h4><p>잠들기 전 30분, 쉬어갈 시간</p></summary><div class="practice-guide"><p class="practice-guide-title"><strong>잠들기 전, 하루를 조금 일찍 내려놓아요</strong></p><ol><li><span>01</span>잠들기 30분 전, 휴대폰 알림을 끄고 손이 닿지 않는 곳에 둬요.</li><li><span>02</span>조명을 낮추고 오늘 괜찮았던 순간 하나를 떠올려요.</li></ol></div></details>
+        <details class="recommendation-card"><summary><span class="practice-symbol" aria-hidden="true"><img src="public/insight-icons/mindfulness.png" alt="" width="44" height="44"></span><span>02 / MINDFULNESS</span><h4>마음 챙김 루틴</h4><p>하루 3분, 지금 주변을 살펴보기</p></summary><div class="practice-guide"><p class="practice-guide-title"><strong>잠깐, 주변을 천천히 둘러봐요</strong></p><ol><li><span>01</span>지금 있는 곳에서 눈에 들어오는 색 세 가지를 찾아봐요.</li><li><span>02</span>주변에서 들리는 소리 한 가지를 가만히 들어봐요.</li><li><span>03</span>발이 바닥에 닿는 감각을 느끼며 지금 이 순간에 집중해요.</li></ol></div></details>
+        <details class="recommendation-card"><summary><span class="practice-symbol" aria-hidden="true"><img src="public/insight-icons/record.png" alt="" width="44" height="44"></span><span>03 / RECORD</span><h4>감정 기록하기</h4><p>하루 한 번, 사진과 마음 남기기</p></summary><div class="practice-guide"><p class="practice-guide-title"><strong>마음에 남은 순간을 가볍게 기록해요</strong></p><ol><li><span>01</span>그날 기억하고 싶은 장면을 사진이나 메모로 골라요.</li><li><span>02</span>왜 남기고 싶은지 한 문장만 적어둬요.</li><li><span>03</span>평범한 날도 돌아보면 소중한 기록이 돼요.</li></ol></div></details>
+      </div>
+      </div>
+    </section>
+
+    <section id="monthly-insight" class="insight-section" aria-labelledby="insight-title">
+      <header class="insight-section-heading"><span>FEATURES / THE APP</span></header>
+      <div class="insight-lead insight-growth-lead">
+        <div class="insight-growth-title"><h2 id="insight-title">See how you’ve changed<span class="title-period">.</span></h2><p class="insight-growth-summary">달라진 감정, 달라진 관심사.<br>기록 속에서 나의 변화를 발견해요.</p></div>
+      </div>
+<div class="original-insight-gallery"><div class="insight-scroll-stage"><div class="original-insight-toolbar"><span class="insight-interaction-hint"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>카드 위에 마우스를 올려 자세히 살펴보세요.</span><span>긍정 감정 · 키워드 · 행복 패턴</span></div><div class="original-insight-track" role="group" aria-label="감정 인사이트 카드"><button type="button" class="original-insight-slide" aria-pressed="false"><span class="insight-art-frame"><img class="original-card-art" src="public/insight-originals/1-aligned.png" alt="긍정 감정 변화" draggable="false"></span><span class="insight-art-caption">Emotional growth over time</span></button><button type="button" class="original-insight-slide" aria-pressed="false"><span class="insight-art-frame"><img class="original-card-art" src="public/insight-originals/2-aligned.png" alt="키워드 변화" draggable="false"></span><span class="insight-art-caption">How your story has changed</span></button><button type="button" class="original-insight-slide" aria-pressed="false"><span class="insight-art-frame"><img class="original-card-art" src="public/insight-originals/3-pattern-two.png" alt="나만의 행복 패턴" draggable="false"></span><span class="insight-art-caption">What makes you feel most alive?</span></button></div></div></div>
+    </section>
+    <section id="me" class="insight-section me-section" aria-labelledby="me-title">
+      <header class="insight-section-heading"><span>FEATURES / THE APP</span><span>MOMENTS THAT DEFINE ME</span></header>
+      <div class="insight-lead"><div><p class="insight-eyebrow">YOUR EVERYDAY, CONNECTED.</p><h2 id="me-title">Moments that define me<span class="title-period">.</span></h2><p class="insight-intro-copy">함께한 사람과 좋아하는 장소, 자주 즐긴 활동까지.<br>사진에 쌓인 나의 관계와 취향을 한눈에 살펴보세요.</p></div><p class="insight-side-note">YOUR EVERYDAY PATTERNS<br><span>사람 · 장소 · 일상</span></p></div>
+      <div class="me-moments">
+        <figure class="me-moment-large"><img src="public/bloom-calendar/friends.jpg" alt="친구들과 함께한 저녁" loading="lazy"><figcaption><small>PEOPLE</small><h3>친구들과의 시간</h3><p>친구들과 함께한 식사와 모임.</p></figcaption></figure>
+        <figure><img src="public/bloom-calendar/bakery.jpg" alt="따뜻한 베이커리의 일상" loading="lazy"><figcaption><small>TASTE</small><h3>음식 취향</h3></figcaption></figure>
+        <figure><img src="public/bloom-calendar/dog.jpg" alt="강아지와 함께 산책하는 일상" loading="lazy"><figcaption><small>ROUTINE</small><h3>산책</h3></figcaption></figure>
+        <figure><img src="public/bloom-calendar/reading.jpg" alt="집에서 조용히 책 읽는 시간" loading="lazy"><figcaption><small>REST</small><h3>독서</h3></figcaption></figure>
+        <figure><img src="public/bloom-calendar/rain.jpg" alt="비 오는 창밖의 풍경" loading="lazy"><figcaption><small>REFLECTION</small><h3>일상의 풍경</h3></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="ending" class="exhibit-ending" aria-labelledby="ending-title">
+      <h2 id="ending-title" aria-label="TRACE ME"><span class="ending-word ending-word-trace" aria-hidden="true">TRACE</span><span class="ending-word ending-word-me" aria-hidden="true">ME<span class="ending-period title-period">.</span></span></h2>
+      <div class="ending-foot">
+        <div class="ending-credits" aria-label="Project credits">
+          <div class="ending-credit-details">
+            <address class="ending-contact"><span class="ending-credit-name">CHOI JIMIN</span><a href="mailto:emily030503@gmail.com">emily030503@gmail.com</a></address>
+            <div class="ending-affiliation"><span>Visual Communication Design</span><span>SKKU · 2026</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="live-trace-intro" class="live-trace-intro" aria-labelledby="booth-invite">
+      <div class="booth-marquee" aria-label="LIVE TRACE PHOTO BOOTH">
+        <div class="booth-marquee-track" aria-hidden="true"><span><b>LIVE TRACE</b> <em>PHOTO BOOTH</em> <small>EMOTIONAL INSIGHT</small> · </span><span><b>LIVE TRACE</b> <em>PHOTO BOOTH</em> <small>EMOTIONAL INSIGHT</small> · </span></div>
+      </div>
+      <div class="booth-invitation-copy">
+        <h2 id="booth-invite" class="booth-invite">DO YOU<br>WANNA JOIN?</h2>
+        <p class="booth-click-hint">CLICK TO LEAVE YOUR TRACE</p>
+        <button type="button" class="booth-enter" data-scroll-target="photo-booth-entry" aria-label="PHOTO BOOTH 입장 안내"><span>PHOTO<br>BOOTH</span></button>
+      </div>
+      <button type="button" class="booth-flow-back" data-scroll-target="ending" aria-label="TRACE ME 화면으로 돌아가기">← BACK</button>
+      <div class="booth-gradient-cover" aria-hidden="true"></div>
+    </section>
+    <section data-booth-page hidden id="photo-booth-entry" class="website-booth-entry is-paused" aria-label="Enter Photo Booth">
+      <div class="booth-entry-depth" aria-hidden="true"></div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" class="tablet-bright-stars" aria-hidden="true"><defs><radialGradient id="entry-glow"><stop stop-color="#fff" /><stop offset=".13" stop-color="#f7d8ff" stop-opacity=".95" /><stop offset=".4" stop-color="#b387ec" stop-opacity=".3" /><stop offset="1" stop-color="#836cff" stop-opacity="0" /></radialGradient><linearGradient id="entry-ray"><stop stop-color="#a092ff" stop-opacity="0" /><stop offset=".5" stop-color="#fef4ff" /><stop offset="1" stop-color="#a092ff" stop-opacity="0" /></linearGradient></defs><g transform="translate(1140 100)"><g class="tablet-star-pulse" style="animation-delay:-0.0s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g><g transform="translate(1300 260)"><g class="tablet-star-pulse" style="animation-delay:-1.7s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g><g transform="translate(930 70)"><g class="tablet-star-pulse" style="animation-delay:-3.4s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g><g transform="translate(120 620)"><g class="tablet-star-pulse" style="animation-delay:-5.1s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g><g transform="translate(720 750)"><g class="tablet-star-pulse" style="animation-delay:-6.8s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g><g transform="translate(350 150)"><g class="tablet-star-pulse" style="animation-delay:-8.5s"><circle r="12" fill="url(#entry-glow)" /><g transform="rotate(45)"><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" /><rect x="-13" y="-.6" width="26" height="1.2" fill="url(#entry-ray)" transform="rotate(90)" /></g><circle r=".8" fill="#fff8ff" /></g></g></svg>
+      <button class="booth-entry-back" type="button" data-scroll-target="live-trace-intro" aria-label="DO YOU WANNA JOIN으로 돌아가기">← BACK</button>
+      <h2><button class="booth-entry-confirm" type="button" data-scroll-target="tablet-photo-booth">ENTER PHOTO BOOTH</button></h2>
+      <p>THIS BOOTH USES A BUILT-IN CAMERA.<br>PHOTOS ARE SHARED WITH VISITOR TRACE ONLY WITH YOUR PERMISSION. <button type="button" class="visitor-trace-open booth-entry-visitor" aria-haspopup="dialog" aria-controls="visitor-trace-screen">VISITOR TRACE</button></p>
+    </section>
+    <section data-booth-page hidden id="tablet-photo-booth" class="website-photo-booth" aria-label="TRACE ME Photo Booth">
+      <button type="button" class="booth-flow-back" data-scroll-target="photo-booth-entry" aria-label="포토부스 입장 화면으로 돌아가기">← BACK</button>
+      <div class="booth-brand">TRACE ME<span class="title-period">.</span></div>
+      <div id="photo-booth" class="live-trace" aria-labelledby="photo-booth-title">
+        <header class="live-intro">
+          <h2 id="photo-booth-title">YOUR EXPRESSION, IN BLOOM<span class="title-period">.</span></h2>
+          <p class="live-description">TRACE ME를 보고 난 지금, 당신의 표정은 어떤가요?<br>오늘의 표정을 카드에 남겨보세요.</p>
+        </header>
+        <div class="live-preview-mount" data-preview-host="booth"></div>
+      </div>
+    </section>
+    <dialog id="visitor-trace-screen" class="visitor-trace-screen" aria-labelledby="visitor-wall-title">
+      <header class="visitor-wall-header"><h2 id="visitor-wall-title">VISITOR<br>TRACE<span class="title-period" aria-hidden="true">.</span></h2><button type="button" class="visitor-trace-back" autofocus>← PHOTO BOOTH</button></header>
+      <p class="visitor-trace-status" role="status">Your captured moments. Saved on this device.</p>
+      <p class="visitor-trace-empty">Your first trace starts at the photo booth.</p>
+      <div class="visitor-trace-gallery"></div>
+    </dialog>
+    <link rel="stylesheet" href="live-trace.css?v=visitor-type-71">
+    <script src="live-preview-session.js?v=booth-height-7" defer></script>
+    <script src="live-camera.js?v=booth-always-on-3" defer></script>
+    <script src="expression-change.js?v=wide-mouth-2" defer></script>
+    <script src="flower-response.js?v=responsive-4" defer></script><script src="tablet-flower-renderer.js?v=painted-frame-2" defer></script><script src="live-flower.js?v=shared-session-1" defer></script>
+    <script src="face-tracking.js?v=shared-session-clock-2" defer></script>
+    <link rel="stylesheet" href="features.css?v=pinned-tab-divider-removed-1">
+    <link rel="stylesheet" href="insight.css">
+    <link rel="stylesheet" href="daily-slider.css?v=hint-type-83">
+    <script src="daily-slider.js?v=opaque-32" defer></script>
+    <link rel="stylesheet" href="process.css">
+    <link rel="stylesheet" href="page-scroll.css?v=primary-nav-intro-1">
+    <link rel="stylesheet" href="archive-story.css">
+    <script src="archive-story.js?v=feature-tabs-spacing-refined-89" defer></script>
+    <script src="bloom-calendar.js?v=calendar-flower-upright-92" defer></script>
+    <script src="booth-flow.js?v=invitation-navigation-4" defer></script>
+    <script src="page-scroll.js?v=navigation-intro-2" defer></script>
+    <script src="public/vendor/gsap/gsap.min.js" defer></script>
+    <script src="public/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="process-camera.js?v=process-release-16" defer></script>
+    <link rel="stylesheet" href="about-experience.css?v=reveal-glyph-gutter-68">
+    <script src="about-experience.js?v=long-hair-photo-71" defer></script>
+  <link rel="stylesheet" href="editorial-layout.css?v=scroll-text-3">
+  <link rel="stylesheet" href="brand-palette.css?v=recommendation-card-unify-3">
+  <link rel="stylesheet" href="typography.css?v=insight-headings-2">
+<script src="editorial-motion.js?v=title-periods-84" defer></script>
+<script src="insight-gallery.js?v=me-photo-focus-02" defer></script>
+<script src="monthly-chart-motion.js?v=idle-replay-22" defer></script>
+<script src="recommendation-story.js?v=scroll-text-4" defer></script>
+    <script src="ending-reveal.js?v=idle-replay-91" defer></script>
+<button type="button" id="site-fullscreen" aria-label="전체 화면으로 보기" title="전체 화면으로 보기">⛶</button>
+<script src="site-fullscreen.js?v=booth-edge-to-edge-1" defer></script>
+<script src="guided-scroll.js?v=cards-flow-1" defer></script>
+<button class="page-scroll-cue" type="button" aria-label="SCROLL — 다음 페이지로 이동" title="SCROLL" hidden><span class="page-scroll-cue-label" aria-hidden="true" hidden>SCROLL</span><svg width="24" height="30" viewBox="0 0 18 24" fill="none" aria-hidden="true"><path d="M9 3v16M3 13l6 7 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="page-scroll-cue.js?v=scroll-invitation-5" defer></script>
+<link rel="stylesheet" href="booth-embed.css?v=brand-purple-period-3">
+  <link rel="stylesheet" href="booth-entry.css?v=entrance-motion-2">
+  <script src="booth-entry.js?v=entrance-motion-2" defer></script>
+  <link rel="stylesheet" href="booth-review.css?v=1">
+  <link rel="stylesheet" href="tablet-card-reveal.css?v=portrait-review-5">
+  <script src="tablet-capture.js?v=frozen-flower-2" defer></script>
+  <script src="bloom-snapshot-card.js?v=sharp-card-5" defer></script>
+  <script src="visitor-trace.js?v=portrait-review-13" defer></script>
+  <script src="tablet-card.js?v=sharp-mood-9" defer></script>
+  <script src="tablet-card-reveal.js?v=reading-pace-4" defer></script>
+  <script src="tablet-gallery.js?v=sharp-card-4" defer></script>
+  <script src="exhibition-relay.js?v=review-copy-4" defer></script>
+  <script src="exhibition-idle.js?v=idle-50-replay-2" defer></script>
+<link rel="stylesheet" href="live-session.css?v=shutter-ring-21">
+<link rel="stylesheet" href="exhibition-desktop.css?v=imac-27-1">
+</body>
+</html>

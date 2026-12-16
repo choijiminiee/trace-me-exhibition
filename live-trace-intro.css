@@ -1,0 +1,42 @@
+/* A white invitation revealed through the ending's purple block language. */
+.live-trace-intro {
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:100svh;height:100svh;margin:0;padding:32px 0 64px;
+ background:#f4f2f7;color:#111;color-scheme:light;
+ display:flex;flex-direction:column;
+}
+.booth-marquee {flex:none;overflow:hidden;border-bottom:1px solid #111;padding:22px 0;}
+.booth-marquee-track {display:flex;width:max-content;animation:booth-marquee 32s linear infinite;animation-play-state:paused;}
+.booth-marquee-track span {flex:none;white-space:nowrap;padding-right:40px;font-size:clamp(26px,4.2vw,64px);font-weight:800;letter-spacing:-.015em;}
+.booth-marquee-track b {font-weight:800;}
+.booth-marquee-track em {font-weight:300;font-style:normal;}
+.booth-marquee-track small {display:inline-block;vertical-align:middle;margin:0 24px;font:400 clamp(10px,1.1vw,16px) var(--font-secondary);letter-spacing:.06em;}
+.booth-invitation-copy {position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:clamp(56px,9svh,112px) var(--page-inset) 40px;}
+body #live-trace-intro .booth-invite {margin:0;font:900 clamp(54px,12vw,184px)/.93 var(--font-body);letter-spacing:-.05em;}
+.booth-click-hint {margin:32px 0 0;color:#625f65;font:400 clamp(11px,1vw,15px)/1.6 var(--font-secondary);letter-spacing:.1em;}
+.booth-enter {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:76px;height:76px;flex:none;margin:36px 0 0;align-self:flex-end;
+ padding:0;border:0;border-radius:50%;background:var(--accent);color:#111;
+ font:400 11px/1.25 var(--font-secondary);cursor:pointer;touch-action:manipulation;
+ transition:transform 160ms cubic-bezier(.23,1,.32,1);
+}
+.booth-enter:active {transform:scale(.96);}
+.booth-enter:focus-visible {outline:2px solid #111;outline-offset:6px;}
+.live-trace-intro.is-cursor-following,.live-trace-intro.is-cursor-following * {cursor:none;}
+.is-cursor-following .booth-enter {position:relative;z-index:1;pointer-events:none;will-change:transform;}
+.booth-gradient-cover {position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 8% 92%,#251735 0%,#100b19 24%,#000 56%);}
+.booth-gradient-cover::before {content:"";position:absolute;inset:0;background:url("public/hero-starlight.svg?v=20261021-3") center/cover no-repeat;opacity:.2;}
+@keyframes booth-marquee {to {transform:translateX(-50%);}}
+@media(hover:hover) and (pointer:fine) {.booth-enter:hover {transform:scale(1.04);}.booth-enter:active {transform:scale(.96);}}
+@media(max-width:650px) {
+ .live-trace-intro {padding:20px 0 40px;}
+ .booth-marquee {padding:18px 0;}
+ .booth-invitation-copy {padding-block:clamp(48px,9svh,80px) 32px;}
+ body #live-trace-intro .booth-invite {font-size:12vw;}
+ .booth-enter {width:68px;height:68px;margin-top:40px;font-size:10px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .booth-marquee-track {animation:none;}
+ .booth-enter {transition:none;transform:none !important;}
+}

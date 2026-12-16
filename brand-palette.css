@@ -1,0 +1,243 @@
+/* TRACE ME — cool black, pearl white and luminous lavender. Large surfaces stay quiet. */
+body { color:var(--ivory); }
+.hero { background:#000; }
+.hero-red-rectangle { background:radial-gradient(ellipse at 0% 65%,#282043 0%,#12101f 48%,#05050b 100%); }
+.hero-trace-cursor,.about-photo-cursor { background:rgba(244,242,247,.84); color:#090910; border:1px solid rgba(244,242,247,.26); backdrop-filter:blur(8px); }
+.wordmark,.hero-title,#bloom-hint { color:var(--ivory); }
+.booth-wipe,.booth-transition-message { background:var(--plum); }
+.booth-transition-message { color:var(--ivory); }
+body #ending { background:var(--plum); }
+.ending-black-panel { background:radial-gradient(ellipse at 85% 100%,#211935 0%,#070710 48%,#03040b 85%); }
+.features-tabs { background:rgba(7,7,14,.96); border-color:#f4f2f716; }
+.navigation nav :is(button,a[data-scroll-target]) { color:#b8b6c4; }
+.navigation nav :is(button,a[data-scroll-target])[aria-current="page"] { color:var(--accent); }
+#monthly-insight .insight-art-caption { color:#c4a3f0; }
+#monthly-insight .insight-growth-summary { color:#c7c5d0; }
+#monthly-overview .month-recommendations .insight-practices details { background:linear-gradient(145deg,rgba(49,37,77,.5),rgba(8,8,15,.88)); border-color:#f4f2f724; }
+#monthly-overview .month-recommendations .insight-next-heading .insight-eyebrow { color:var(--lilac); }
+#approach .approach-word { color:color-mix(in srgb, #9747ff var(--word-red,0%), var(--approach-ink,#191919)); }
+.visitor-trace-screen .visitor-wall-header h2,.visitor-trace-screen .visitor-trace-gallery button:hover { color:#8055bf; }
+::selection { background:#b38aff4d; color:var(--ivory); }
+
+/* Violet light is concentrated at transitions; artwork keeps its original black. */
+.booth-wipe,.booth-transition-message { background:radial-gradient(ellipse at 50% 100%,#292041 0%,#090910 65%); }
+.process-heading,.process-number,.process-name { color:var(--accent); }
+#monthly-insight .insight-eyebrow { color:var(--lilac); }
+
+/* Full-bleed violet atmosphere for the hero. */
+#hero {
+ background:radial-gradient(ellipse at 12% 85%,#35254f 0%,#191329 36%,#080810 68%,#020207 100%);
+ isolation:isolate;
+}
+#hero .hero-red-rectangle { display:none; }
+#hero .hero-flower-stage { mix-blend-mode:screen; }
+
+/* Keep the flower side pure black; violet fades out before the artwork. */
+#hero {
+ background:linear-gradient(90deg,transparent 0%,#000 58%),radial-gradient(ellipse at 0% 90%,#35254f 0%,#191329 45%,#000 85%);
+}
+#hero .hero-flower-stage { mix-blend-mode:screen; }
+
+/* Fade the atmosphere into the black photo chapter without a hard seam. */
+#hero {
+ background:
+  linear-gradient(to bottom,transparent 48%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.65) 80%,#000 100%),
+  linear-gradient(90deg,transparent 0%,#000 58%),
+  radial-gradient(ellipse at 0% 62%,#35254f 0%,#191329 45%,#000 85%);
+}
+
+/* Reserve a separate lower area for the guide, including the longest falling petals. */
+#hero #bloom-hint { top:auto; bottom:4%; }
+/* Keep the fixed navigation above later chapters. */
+#hero { isolation:auto; }
+
+/* Fine starlight inspired by the printed feature panel. */
+#hero {
+ background:linear-gradient(to bottom,transparent 65%,#000 100%),
+ radial-gradient(ellipse at 15% 65%,#141022 0%,#06070d 45%,#000 75%);
+}
+#hero::before {
+ content:""; position:absolute; inset:0; pointer-events:none;
+ background:url("public/hero-starlight.svg?v=20261021-3") center / cover no-repeat;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%);
+ opacity:.85;
+}
+
+#hero::before { opacity:1; }
+#hero::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 82% 18%,#fff9 0, #ceb0ff40 2px,transparent 13px),radial-gradient(circle at 22% 66%,#fff9 0,#e2b8ff40 2px,transparent 12px),radial-gradient(circle at 54% 80%,#fff9 0,#bda0ff40 2px,transparent 14px); animation:hero-starlight-glimmer 4s cubic-bezier(0.77,0,0.175,1) infinite alternate; }
+@keyframes hero-starlight-glimmer { from { opacity:.15; } to { opacity:.85; } }
+@media(prefers-reduced-motion:reduce) { #hero::after { animation:none; opacity:.45; } }
+
+/* Quiet violet atmosphere: the flower and heading remain the focal points. */
+#hero {
+ background:linear-gradient(to bottom,transparent 48%,rgba(0,0,0,.3) 70%,#000 100%),
+ linear-gradient(90deg,transparent 0%,#000 62%),
+ radial-gradient(ellipse at 8% 45%,#29203e 0%,#151020 43%,#000 85%);
+}
+#hero::before { opacity:.22; }
+#hero::after { animation:none; opacity:.08; }
+#hero .hero-copy { top:30%; }
+#hero .hero-flower { top:43%; width:min(82vw,94svh,calc(118svh - 180px)); }
+@media(max-width:700px) {
+ #hero .hero-copy { top:21%; }
+ #hero .hero-flower { top:calc((100% - 90px) / 2); width:min(110vw,calc(60svh - 150px)); }
+}
+
+/* More visible fine stars, while keeping the larger rays restrained. */
+#hero::before { opacity:.56; }
+#hero::after { opacity:.14; }
+
+/* The final viewport completes the reveal without an extra scroll runway. */
+body #ending { background:#f4f2f7; height:100svh; }
+#ending .ending-stage { position:relative; background:#f4f2f7; }
+#ending .ending-content { opacity:1; color:#191919; }
+#ending .ending-content h2 { color:inherit; }
+#ending .ending-meta, #ending .ending-foot p, #ending .ending-foot a { color:inherit; }
+#ending .ending-foot a { border-color:currentColor; }
+#ending .ending-period, #ending .ending-foot a span { color:inherit; }
+#ending .ending-black-panel { z-index:1; transform:none; pointer-events:none; background:radial-gradient(ellipse at 8% 92%,#251735 0%,#100b19 24%,#000 56%); }
+#ending .ending-dark-content { color:#f4f2f7; }
+
+/* A few dim glints remain behind the ending typography. */
+#ending .ending-black-panel::before {
+ content:""; position:absolute; inset:0; pointer-events:none;
+ background:
+ radial-gradient(circle at 7% 76%,#f4dcff 0 .7px,#ba96e24d 1.4px,transparent 4px),
+ radial-gradient(circle at 19% 88%,#eedbff 0 .6px,#ac86d040 1.3px,transparent 3px),
+ radial-gradient(circle at 29% 69%,#eedbff 0 .7px,#ac86d040 1.5px,transparent 4px),
+ radial-gradient(circle at 11% 53%,#eedbff 0 .5px,#ac86d033 1.2px,transparent 3px),
+ radial-gradient(circle at 38% 91%,#eedbff 0 .5px,#ac86d033 1.2px,transparent 3px);
+ opacity:.22; animation:ending-glints 5s ease-in-out infinite alternate;
+}
+#ending .ending-dark-content { position:relative; }
+@keyframes ending-glints { from {opacity:.12;} to {opacity:.32;} }
+@media(prefers-reduced-motion:reduce) { #ending .ending-black-panel::before {animation:none;opacity:.2;} }
+
+.booth-transition-message .booth-confirm { color:#fff; }
+
+/* Red accents within the live camera screen. */
+:is(#live-trace, #photo-booth) { --accent:#c4b2e8; }
+
+/* Align the expression guidance with the portrait / flower columns below. */
+:is(#live-trace, #photo-booth) .live-expression-guide { grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr); column-gap:clamp(16px,1.6vw,24px); }
+:is(#live-trace, #photo-booth) .live-expression-guide > p { grid-column:3; text-align:center; justify-self:stretch; }
+@media(min-width:701px) and (max-width:1100px) {
+ :is(#live-trace, #photo-booth) .live-expression-guide { grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); column-gap:16px; }
+}
+@media(max-width:700px) {
+ :is(#live-trace, #photo-booth) .live-expression-guide { grid-template-columns:1fr; }
+ :is(#live-trace, #photo-booth) .live-expression-guide > p { grid-column:1; }
+}
+
+/* Soften the black-to-violet boundary without covering the flower. */
+#hero {
+ background:
+ linear-gradient(to bottom,#000 0%,transparent 24%,transparent 48%,rgba(0,0,0,.3) 70%,#000 100%),
+ linear-gradient(90deg,transparent 0%,#000 62%),
+ radial-gradient(ellipse at 8% 45%,#29203e 0%,#151020 43%,#000 85%);
+}
+#hero::before { mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 75%,transparent 100%); }
+.about-photo-cursor { width:72px; height:72px; font-size:10px; }
+
+#ending .ending-period { color:#b38aff; }
+#bloom-calendar .calendar-click-hint { margin:14px 0 0; color:#d5b8f0; text-align:center; font:400 clamp(12px,1.1vw,16px)/1.6 var(--font-secondary); word-break:keep-all; }
+
+#bloom-calendar .calendar-month-control { width:100%; text-align:center; }
+#bloom-calendar .calendar-month-control .calendar-month-picker { margin-inline:auto; justify-content:center; }
+#bloom-calendar .calendar-click-hint { margin-inline:auto; }
+
+/* Scoped accent colors for the archive headline and hero punctuation. */
+#about .about-question h3 strong { color:#9747ff; }
+#hero .copy-title .hero-period { display:inline; color:#b38aff; }
+
+
+/* Click a memory to bring it into focus without leaving the gallery. */
+#me .me-moments figure { transition:transform 280ms cubic-bezier(.23,1,.32,1),opacity 250ms ease; }
+#me .me-moments.has-focus figure:not(.is-focused) { opacity:.3; }
+#me .me-moments figure.is-focused { transform:scale(1.035); z-index:2; }
+#me .me-moments figure img { transition:transform 500ms cubic-bezier(.23,1,.32,1); }
+#me .me-moments figure.is-focused img { transform:scale(1.06); }
+#me .me-moments .memory-toggle { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:inherit; background:transparent; cursor:pointer; z-index:3; }
+#me .memory-toggle:focus-visible { outline:2px solid #b38aff; outline-offset:-4px; }
+#me .memory-toggle span { position:absolute; top:16px; right:16px; display:grid; place-items:center; width:32px; height:32px; border:1px solid #ffffff70; border-radius:50%; color:white; background:#0005; font:20px/1 Arial,sans-serif; }
+#me .me-moments .memory-detail { opacity:0; transform:translateY(8px); transition:opacity 250ms ease,transform 280ms cubic-bezier(.23,1,.32,1); margin:12px 0 0; }
+#me .me-moments .is-focused .memory-detail { opacity:1; transform:translateY(0); }
+@media(prefers-reduced-motion:reduce) {
+ #me .me-moments figure,#me .me-moments figure img,#me .me-moments .memory-detail { transition:opacity 150ms ease; transform:none!important; }
+}
+
+/* Quiet captions keep the photographs in focus. */
+#me .me-moments figcaption h3 { font-size:clamp(16px,1.5vw,22px); font-weight:400; line-height:1.5; letter-spacing:-.025em; color:#e5e1e9; margin:7px 0 0; }
+#me .me-moments figcaption small { font-size:10px; letter-spacing:.1em; color:#b6aebf; }
+#me .me-moments figcaption .memory-detail { font-size:clamp(12px,1vw,14px); font-weight:400; line-height:1.7; color:#bbb5c2; }
+
+/* Quiet editorial guidance, consistent with the archive. */
+#about.is-discovering .about-guide { bottom:7%; left:7%; right:7%; transform:none; width:auto; max-width:none; padding:0; border:0; border-radius:0; background:none; justify-content:center; flex-wrap:wrap; gap:12px; text-align:center; }
+#about.is-discovering .about-guide-text { width:auto; font:400 clamp(14px,1.2vw,18px)/1.6 sans-serif; letter-spacing:0; color:#e2dce8; }
+#about.is-discovering .about-discovered { display:none; }
+#about .about-continue { padding:8px 0; border:0; border-bottom:1px solid #aaa0b7; border-radius:0; background:none; font:400 clamp(14px,1.2vw,18px)/1.6 sans-serif; letter-spacing:0; color:#f4f2f7; }
+#about.is-discovering .about-photo { cursor:pointer; }
+#about.is-discovering .about-photo::after { content:'사진 보기 ↗'; position:absolute; top:18px; right:18px; color:#f4f2f7; font:400 12px/1.4 sans-serif; pointer-events:none; opacity:0; transition:opacity 180ms ease; }
+#about.is-discovering .about-photo:focus-visible::after { opacity:1; }
+@media(hover:hover) and (pointer:fine) { #about.is-discovering .about-photo:hover::after { opacity:1; } }
+
+
+#about.stories-complete .about-photo { pointer-events:none; cursor:default; }
+#about.stories-complete .about-photo::after { display:none; }
+
+/* A chapter label replaces repeated photo labels and completion messages. */
+#about .about-problem-label { position:absolute; z-index:3; top:clamp(90px,13vh,150px); left:7%; margin:0; color:#f4f2f7; font:400 clamp(12px,1.1vw,16px)/1.5 var(--font-secondary); letter-spacing:.14em; opacity:0; pointer-events:none; }
+#about.is-discovering .about-problem-label { opacity:1; }
+#about .about-photo::after { display:none!important; }
+#about.is-discovering .about-guide-text { font-size:clamp(12px,1vw,15px); font-weight:400; color:#aaa4af; }
+#about.stories-complete .about-guide { display:none; }
+
+#about.is-discovering .about-guide-text { color:#f4f2f7; font-size:clamp(18px,1.8vw,28px); font-weight:500; letter-spacing:-.02em; text-shadow:0 2px 18px #000; }
+#about.is-discovering .about-guide { bottom:8%; }
+
+
+/* White marker beside the visitor wall title. */
+.visitor-trace-screen .visitor-wall-header h2::after {
+ content:""; display:inline-block; width:.16em; height:.16em;
+ margin-left:.2em; background:#fff; vertical-align:baseline;
+}
+
+/* Echo the hero star field behind the photo-booth invitation. */
+.booth-transition-message { isolation:isolate; }
+.booth-transition-message::before {
+ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+ background:url("public/hero-starlight.svg?v=20261021-3") center / cover no-repeat;
+ opacity:.56;
+ mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
+}
+
+/* Use the REST card as the shared treatment for all recommendation cards. */
+#monthly-overview .month-recommendations .insight-practices {
+  align-items:stretch;
+  grid-auto-rows:1fr;
+}
+#monthly-overview .month-recommendations .insight-practices details.recommendation-card,
+#monthly-overview .month-recommendations .insight-practices details.recommendation-card:first-child {
+  display:flex;
+  height:100%;
+  flex-direction:column;
+  border:1px solid rgba(165,171,190,.58) !important;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse 76% 48% at 0% 0%,rgba(58,94,174,.27),transparent 74%),
+    #050607 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+#monthly-overview .month-recommendations .practice-guide {
+  flex:1;
+  margin-top:22px;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+@media(max-width:699px) {
+  #monthly-overview .month-recommendations .insight-practices { grid-auto-rows:1fr; }
+  #monthly-overview .month-recommendations .insight-practices details.recommendation-card { height:100%; }
+}
