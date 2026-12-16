@@ -85,7 +85,6 @@
   #features .features-index,#bloom-calendar > header > .features-index {font-size:var(--type-label);}
   #features .feature-copy .daily-korean-description {font-size:var(--type-body);max-width:calc(660 * var(--exhibit-unit));}
   #features .feature-copy .feature-concept,#bloom-calendar .bloom-calendar-english {font-size:var(--type-body);max-width:calc(560 * var(--exhibit-unit));}
-  #features .daily-track {height:min(44dvh,calc(475 * var(--exhibit-unit)));}
   #bloom-calendar .bloom-calendar-art {max-width:calc(950 * var(--exhibit-unit));}
   #monthly-insight > .original-insight-gallery {max-width:none;}
   #monthly-insight .original-card-art {max-width:calc(490 * var(--exhibit-unit));max-height:calc(462 * var(--exhibit-unit));}
