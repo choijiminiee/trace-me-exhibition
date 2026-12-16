@@ -830,44 +830,10 @@ body #monthly-insight .insight-growth-summary {
 }
 
 
-/* Match the visible borders of all three artworks to one grid frame. */
-#monthly-insight .original-insight-track {
-  align-items:start;
-  gap:clamp(14px,2vw,32px);
-}
-#monthly-insight .insight-art-frame {
-  width:100%;
-  aspect-ratio:1152 / 1000;
-  overflow:hidden;
-  margin:0;
-}
-#monthly-insight .original-insight-slide .insight-art-frame .original-card-art {
-  position:absolute;
-  width:122.92%;
-  height:126.03%;
-  top:-9.81%;
-  left:-9.81%;
-  max-width:none;
-  max-height:none;
-  aspect-ratio:auto;
-  object-fit:fill;
-  transform:none;
-}
-#monthly-insight .original-insight-slide:nth-child(1) .insight-art-frame .original-card-art {
-  width:125.56%;
-  height:127.43%;
-  top:-10.71%;
-  left:-10.71%;
-}
-#monthly-insight .original-insight-slide:nth-child(2) .insight-art-frame .original-card-art {
-  width:125.61%;
-  height:127.48%;
-  top:-10.33%;
-  left:-10.73%;
-}
-#monthly-insight .original-insight-slide:nth-child(3) .insight-art-frame .original-card-art {
-  width:122.92%;
-  height:126.03%;
-  top:-9.81%;
-  left:-9.81%;
+/* Match the first two visible card borders to the third card. */
+@media(min-width:701px) {
+  #monthly-insight .original-insight-track { gap:clamp(24px,3vw,48px); }
+  #monthly-insight .original-insight-slide:nth-child(-n+2) .insight-art-frame .original-card-art {
+    transform:translateX(-50%) scale(1.06);
+  }
 }
