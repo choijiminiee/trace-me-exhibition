@@ -1,0 +1,36 @@
+/* Place the recommendation heading immediately below the feature navigation. */
+#monthly-overview .month-recommendations,
+#monthly-overview .month-recommendations.recommendation-story.has-scroll-runway {
+  display:block;
+  height:auto;
+  min-height:0;
+  padding:12px 0 48px;
+  margin:0;
+}
+#monthly-overview .month-recommendations .recommendation-stage,
+#monthly-overview .month-recommendations .recommendation-stage {
+  position:relative;
+  top:auto;
+  height:auto;
+  min-height:0;
+  display:block;
+}
+#monthly-overview .month-recommendations .insight-practices {
+  align-items:stretch;
+  grid-auto-rows:1fr;
+}
+#monthly-overview .month-recommendations .insight-practices details.recommendation-card {
+  box-sizing:border-box;
+  height:100%;
+  min-height:clamp(620px,52vw,900px);
+}
+@media(max-width:699px) {
+  #monthly-overview .month-recommendations .insight-practices details.recommendation-card {
+    min-height:520px;
+  }
+}
+
+/* The guided scroll stops above this section to leave room for both fixed bars. */
+#monthly-overview .month-recommendations {
+  scroll-margin-top:calc(var(--feature-menu-top, 56px) + 38px);
+}

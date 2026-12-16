@@ -26,7 +26,7 @@
    if(section.id==='monthly-overview'){
     const cards=section.querySelector('.month-recommendations');
     if(cards && visible(cards)){
-     const cardTop=cards.getBoundingClientRect().top+scrollY;
+     const cardTop=cards.getBoundingClientRect().top+scrollY - (document.querySelector(".features-tabs.is-pinned")?.getBoundingClientRect().bottom || 84) - 12;
      const addFrame=(start,height)=>{
       points.push(start);
       const distance=Math.max(0,height-innerHeight);
