@@ -865,3 +865,9 @@ body #monthly-insight .insight-growth-summary {
   top:-10.33%;
   left:-10.73%;
 }
+#monthly-insight .original-insight-slide:nth-child(3) .insight-art-frame .original-card-art {
+  width:122.92%;
+  height:126.03%;
+  top:-9.81%;
+  left:-9.81%;
+}
